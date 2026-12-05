@@ -36,20 +36,20 @@ sources:
       - Jorge L. Ramirez Alfonsin
       - Dumitru I. Stamate
     location: "https://arxiv.org/abs/2611.39094"
-    relationship: other
+    relationship: background
     note: >-
       Source preprint (arXiv:2611.39094v1, Section 6.1, p. 16) posing
       Conjecture 6.6 on whirl uniqueness at Delta = 2^r - 1 and Questions 6.4
       and 6.5 on the basis-pair Delta-spectra of W_r and Wh_r for all r >= 3.
     license: unknown
     author_endorsement: none
-  - type: paper
+  - type: original-proof
     title: "Lorentzian base-cobase log-concavity, sub-2^r rigidity, and whirl uniqueness for matroids"
     authors:
       - Shubham Milind Phal
       - Gemini (Google DeepMind)
     location: "paper/arxiv_2611_39094.pdf"
-    relationship: background
+    relationship: other
     note: >-
       Companion exposition bundled at paper/arxiv_2611_39094.tex and
       paper/arxiv_2611_39094.pdf with line-anchored correspondence to
