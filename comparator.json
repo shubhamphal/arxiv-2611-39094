@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv261139094.dualBases_nonempty",
+    "Arxiv261139094.dualBases_exchange",
+    "Arxiv261139094.restrictBases_nonempty",
+    "Arxiv261139094.restrictBases_exchange",
+    "Arxiv261139094.mapEquiv_exchange",
+    "Arxiv261139094.bcCount_sq_ge_four_mul_minor",
+    "Arxiv261139094.bcCount_ge_two_pow",
+    "Arxiv261139094.graphicBases_nonempty",
+    "Arxiv261139094.graphicBases_exchange",
+    "Arxiv261139094.relax_exchange",
+    "Arxiv261139094.uniformBases_exchange",
+    "Arxiv261139094.wheelEnds_conn",
+    "Arxiv261139094.rimEdges_card_eq_wheel_rank",
+    "Arxiv261139094.rimEdges_circuit_hyperplane",
+    "Arxiv261139094.wheel_bcCount",
+    "Arxiv261139094.whirl_bcCount",
+    "Arxiv261139094.simple_cosimple_sub_two_pow_rigidity",
+    "Arxiv261139094.simple_or_cosimple_bcCount_ge",
+    "Arxiv261139094.whirl_uniqueness_conjecture",
+    "Arxiv261139094.dyadic_sub_two_pow_quantization",
+    "Arxiv261139094.dyadic_sub_two_pow_attained",
+    "Arxiv261139094.bcCount_eq_two_pow_sub_two_iff",
+    "Arxiv261139094.has_whirl_minor_iff",
+    "Arxiv261139094.wheel_delta_spectrum",
+    "Arxiv261139094.whirl_delta_spectrum",
+    "Arxiv261139094.wheel_question_6_4_refuted",
+    "Arxiv261139094.whirl_question_6_5_refuted"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

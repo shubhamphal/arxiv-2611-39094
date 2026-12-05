@@ -1,0 +1,286 @@
+version: "v0.4"
+
+project:
+  name: arxiv-2611-39094
+  description: >-
+    Lean 4 formalization resolving Conjecture 6.6, Question 6.4, and Question
+    6.5 of Jorge L. Ramirez Alfonsin and Dumitru I. Stamate (arXiv:2611.39094)
+    on base-cobase and basis-pair decomposition counts of finite matroids:
+    proves universal Lorentzian contraction-deletion minor log-concavity
+    4 * d_M(x, y) * d_M(y, x) <= Delta(M)^2 and Delta(M) >= 2^(r - 1), sub-2^r
+    rigidity of simple and cosimple matroids characterizing wheels W_r and
+    whirls Wh_r, unconditional whirl uniqueness Delta^M_{B_1, B_2} = 2^r - 1
+    iff M =~ Wh_r for all r >= 3 (Conjecture 6.6), exact Wh_r-minor detection,
+    sub-2^r dyadic quantization {2^r - 2^k : 0 <= k < r} and full
+    classification of Delta(M) = 2^r - 2, and exact basis-pair Delta-spectra of
+    W_r and Wh_r for all r >= 3 (resolving and refuting the printed formulas of
+    Questions 6.4 and 6.5).
+  authors:
+    - Shubham Milind Phal
+    - Gemini (Google DeepMind)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Shubham Milind Phal
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - "05B35"
+    - "05C83"
+
+sources:
+  - type: preprint
+    title: "Matroid minors: M(K_4), U_{d,2d}, F_7 and F_7^*"
+    authors:
+      - Jorge L. Ramirez Alfonsin
+      - Dumitru I. Stamate
+    location: "https://arxiv.org/abs/2611.39094"
+    relationship: other
+    note: >-
+      Source preprint (arXiv:2611.39094v1, Section 6.1, p. 16) posing
+      Conjecture 6.6 on whirl uniqueness at Delta = 2^r - 1 and Questions 6.4
+      and 6.5 on the basis-pair Delta-spectra of W_r and Wh_r for all r >= 3.
+    license: unknown
+    author_endorsement: none
+  - type: paper
+    title: "Lorentzian base-cobase log-concavity, sub-2^r rigidity, and whirl uniqueness for matroids"
+    authors:
+      - Shubham Milind Phal
+      - Gemini (Google DeepMind)
+    location: "paper/arxiv_2611_39094.pdf"
+    relationship: background
+    note: >-
+      Companion exposition bundled at paper/arxiv_2611_39094.tex and
+      paper/arxiv_2611_39094.pdf with line-anchored correspondence to
+      Arxiv261139094.lean.
+    license: Apache-2.0
+    author_endorsement: coauthored
+
+status:
+  scope: complete
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Gemini
+      framework: Google DeepMind multi-agent proving harness
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+
+fidelity:
+  divergences: []
+
+review:
+  status: self-assessed
+  reviewers:
+    - Shubham Milind Phal
+  notes: >-
+    Verified with zero sorry declarations, strict Mathlib standard linter
+    cleanliness, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and independent comparator verification of all 27 exported
+    theorems against Challenge.lean.
+
+alignment:
+  namespace: Arxiv261139094
+  entrypoints:
+    - Arxiv261139094.lean
+    - Challenge.lean
+    - Solution.lean
+  definitions:
+    - lean: Arxiv261139094.FinMatroid
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L53. Finite matroid structure on ground set E via basis exchange."
+    - lean: Arxiv261139094.FinMatroid.IsIndep
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L64. Independent-set predicate I <= B for some basis B of M."
+    - lean: Arxiv261139094.FinMatroid.indepFinset
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L69. Finite set of all independent subsets of M."
+    - lean: Arxiv261139094.FinMatroid.rank
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L74. Rank r(M) of a finite matroid M."
+    - lean: Arxiv261139094.FinMatroid.rk
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L78. Subset rank function r_M(S) of a finite matroid M."
+    - lean: Arxiv261139094.FinMatroid.IsCircuit
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L83. Minimal dependent set (circuit) predicate of M."
+    - lean: Arxiv261139094.FinMatroid.dualBases
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L88. Family of complementary subsets E \\ B for bases B of M."
+    - lean: Arxiv261139094.FinMatroid.dual
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L225. Dual matroid M* on ground set E."
+    - lean: Arxiv261139094.FinMatroid.IsCocircuit
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L232. Cocircuit predicate of M (circuit of M*)."
+    - lean: Arxiv261139094.FinMatroid.IsSimple
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L237. Simplicity predicate (every circuit has size at least 3)."
+    - lean: Arxiv261139094.FinMatroid.IsCosimple
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L242. Cosimplicity predicate (simple dual matroid M*)."
+    - lean: Arxiv261139094.FinMatroid.HasGirthFour
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L247. Girth at least 4 predicate (no circuits of size <= 3)."
+    - lean: Arxiv261139094.FinMatroid.HasCogirthFour
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L252. Cogirth at least 4 predicate (girth at least 4 for M*)."
+    - lean: Arxiv261139094.IsMatroidIso
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L258. Basis-preserving ground-set equivalence between two finite matroids."
+    - lean: Arxiv261139094.FinMatroid.baseCobase
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L263. Family BC(M) of bases B whose complement E \\ B is also a basis."
+    - lean: Arxiv261139094.FinMatroid.bcCount
+      source: "paper/arxiv_2611_39094.pdf (Section 1, eq. (2))"
+      note: "Arxiv261139094.lean:L268. Unordered complementary basis-pair count Delta(M)."
+    - lean: Arxiv261139094.deltaPair
+      source: "paper/arxiv_2611_39094.pdf (Section 1, eq. (1))"
+      note: "Arxiv261139094.lean:L275. Equicardinal independent-pair decomposition count Delta^M_{I_1, I_2}."
+    - lean: Arxiv261139094.FinMatroid.cdMinorCount
+      source: "paper/arxiv_2611_39094.pdf (Section 1.1, eq. (3))"
+      note: "Arxiv261139094.lean:L284. Normalized contraction-deletion base-cobase count d_M(x, y)."
+    - lean: Arxiv261139094.FinMatroid.restrictBases
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L654. Maximal independent subsets inside S <= E."
+    - lean: Arxiv261139094.FinMatroid.restrict
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L698. Restriction matroid M|_S on subtype {x // x in S}."
+    - lean: Arxiv261139094.FinMatroid.mapEquiv
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L730. Transport of a finite matroid along a ground-set equivalence."
+    - lean: Arxiv261139094.FinMatroid.delete
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L737. Deletion matroid M \\ S = M|_{E \\ S}."
+    - lean: Arxiv261139094.FinMatroid.contract
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L744. Contraction matroid M / S on subtype {x // x notin S}."
+    - lean: Arxiv261139094.FinMatroid.cdMinor
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L749. Single-element contraction-deletion minor (M / x) \\ y."
+    - lean: Arxiv261139094.FinMatroid.HasMinor
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L760. Minor containment predicate (M|_U) / C isomorphic to N."
+    - lean: Arxiv261139094.gAdj
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3163. Single-step adjacency induced by an edge subset under an endpoint map."
+    - lean: Arxiv261139094.gConn
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3167. Spanning connectivity of an edge subset via reflexive-transitive closure."
+    - lean: Arxiv261139094.graphicBases
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3358. Spanning-tree family of size |V| - 1 of a finite multigraph."
+    - lean: Arxiv261139094.graphicMatroid
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3454. Cycle (graphic) matroid M(G) of a connected finite multigraph."
+    - lean: Arxiv261139094.relaxMatroid
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3532. Relaxation of a finite matroid along a circuit-hyperplane H."
+    - lean: Arxiv261139094.uniformMatroid
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3590. Uniform matroid U_{k, n} on a finite ground set."
+    - lean: Arxiv261139094.wheelEnds
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3598. Endpoint incidence map of the rank-r wheel graph W_r on Bool x Fin r."
+    - lean: Arxiv261139094.rimEdges
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3604. The r-element rim edge set R_r = {(false, i)} of W_r."
+    - lean: Arxiv261139094.spokeEdges
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3608. The r-element spoke basis S_r = {(true, i)} of W_r."
+    - lean: Arxiv261139094.wheelMatroid
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3620. Rank-r wheel matroid W_r = M(W_r) on 2*r elements."
+    - lean: Arxiv261139094.whirlMatroid
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3699. Rank-r whirl matroid Wh_r obtained from W_r by relaxing rimEdges r."
+  statements:
+    - lean: Arxiv261139094.dualBases_nonempty
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L103. Nonemptiness of the dual basis family of a finite matroid."
+    - lean: Arxiv261139094.dualBases_exchange
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L145. Basis exchange axiom for the dual basis family of a finite matroid."
+    - lean: Arxiv261139094.restrictBases_nonempty
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L660. Nonemptiness of the restriction basis family on any subset S."
+    - lean: Arxiv261139094.restrictBases_exchange
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L672. Basis exchange axiom for the restriction matroid M|_S."
+    - lean: Arxiv261139094.mapEquiv_exchange
+      source: "paper/arxiv_2611_39094.pdf (Section 2)"
+      note: "Arxiv261139094.lean:L705. Preservation of basis exchange under ground-set equivalence."
+    - lean: Arxiv261139094.bcCount_sq_ge_four_mul_minor
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.1, eq. (4))"
+      note: "Arxiv261139094.lean:L2926. Universal Lorentzian base-cobase minor log-concavity 4 * d_M(x, y) * d_M(y, x) <= Delta(M)^2 for rank r >= 2 on 2*r elements."
+    - lean: Arxiv261139094.bcCount_ge_two_pow
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.1)"
+      note: "Arxiv261139094.lean:L3063. Universal exponential lower bound Delta(M) >= 2^(r - 1) whenever Delta(M) > 0 and r >= 1."
+    - lean: Arxiv261139094.graphicBases_nonempty
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3369. Existence of a spanning tree of size |V| - 1 in a connected finite multigraph."
+    - lean: Arxiv261139094.graphicBases_exchange
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3375. Basis exchange axiom for the spanning-tree family of a connected finite multigraph."
+    - lean: Arxiv261139094.relax_exchange
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3470. Basis exchange axiom for circuit-hyperplane relaxation B(M) u {H}."
+    - lean: Arxiv261139094.uniformBases_exchange
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3577. Basis exchange axiom for the uniform matroid U_{k, n}."
+    - lean: Arxiv261139094.wheelEnds_conn
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3612. Spanning connectivity of the rank-r wheel graph W_r for r >= 1."
+    - lean: Arxiv261139094.rimEdges_card_eq_wheel_rank
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3669. Cardinality equality |R_r| = rank(W_r) = r for r >= 3."
+    - lean: Arxiv261139094.rimEdges_circuit_hyperplane
+      source: "paper/arxiv_2611_39094.pdf (Section 4)"
+      note: "Arxiv261139094.lean:L3675. Verification that the rim R_r is a circuit-hyperplane of W_r for r >= 3."
+    - lean: Arxiv261139094.wheel_bcCount
+      source: "paper/arxiv_2611_39094.pdf (Proposition 4.2(3))"
+      note: "Arxiv261139094.lean:L5058. Exact base-cobase count Delta(W_r) = 2^r - 2 for all r >= 3."
+    - lean: Arxiv261139094.whirl_bcCount
+      source: "paper/arxiv_2611_39094.pdf (Proposition 4.2(3))"
+      note: "Arxiv261139094.lean:L5092. Exact base-cobase count Delta(Wh_r) = 2^r - 1 for all r >= 3."
+    - lean: Arxiv261139094.simple_cosimple_sub_two_pow_rigidity
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.2)"
+      note: "Arxiv261139094.lean:L7036. Sub-2^r rigidity of simple and cosimple rank-r matroids (r >= 3) on 2*r elements: Delta(M) >= 2^r - 2, with 2^r - 2 iff M =~ W_r and 2^r - 1 iff M =~ Wh_r."
+    - lean: Arxiv261139094.simple_or_cosimple_bcCount_ge
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.2)"
+      note: "Arxiv261139094.lean:L7049. One-sided lower bound Delta(M) >= 3 * 2^(r - 2) for simple or cosimple rank-r matroids (r >= 2) on 2*r elements with Delta(M) > 0."
+    - lean: Arxiv261139094.whirl_uniqueness_conjecture
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.3(1))"
+      note: "Arxiv261139094.lean:L7060. Unconditional proof of Conjecture 6.6 of Ramirez Alfonsin and Stamate (arXiv:2611.39094, p. 16) characterizing Wh_r for all r >= 3."
+    - lean: Arxiv261139094.dyadic_sub_two_pow_quantization
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.4(1))"
+      note: "Arxiv261139094.lean:L7179. Sub-2^r dyadic quantization: 0 < Delta(M) < 2^r implies Delta(M) = 2^r - 2^k for some 0 <= k < r."
+    - lean: Arxiv261139094.dyadic_sub_two_pow_attained
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.4(1))"
+      note: "Arxiv261139094.lean:L7206. Attainment of every sub-2^r dyadic value Delta(M) = 2^r - 2^k (0 <= k < r) by a rank-r matroid on 2*r elements."
+    - lean: Arxiv261139094.bcCount_eq_two_pow_sub_two_iff
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.4(2))"
+      note: "Arxiv261139094.lean:L7237. Complete classification of rank-r matroids (r >= 3) on 2*r elements with Delta(M) = 2^r - 2."
+    - lean: Arxiv261139094.has_whirl_minor_iff
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.3(2))"
+      note: "Arxiv261139094.lean:L7280. Necessary and sufficient Wh_r-minor detection criterion via Delta^M_{I_1, I_2} = 2^r - 1 for all r >= 3."
+    - lean: Arxiv261139094.wheel_delta_spectrum
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.5(1), eq. (5))"
+      note: "Arxiv261139094.lean:L8109. Exact basis-pair Delta-spectrum of the wheel matroid W_r for all r >= 3 and 1 <= d <= r."
+    - lean: Arxiv261139094.whirl_delta_spectrum
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.5(2), eq. (6))"
+      note: "Arxiv261139094.lean:L8174. Exact basis-pair Delta-spectrum of the whirl Wh_r for all r >= 3 and 1 <= d <= r."
+    - lean: Arxiv261139094.wheel_question_6_4_refuted
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.5(3))"
+      note: "Arxiv261139094.lean:L8289. Negative resolution of Question 6.4 of Ramirez Alfonsin and Stamate (arXiv:2611.39094, p. 16) as printed for all r >= 4 and 2 < d < r."
+    - lean: Arxiv261139094.whirl_question_6_5_refuted
+      source: "paper/arxiv_2611_39094.pdf (Theorem 1.5(3))"
+      note: "Arxiv261139094.lean:L8321. Negative resolution of Question 6.5 of Ramirez Alfonsin and Stamate (arXiv:2611.39094, p. 16) as printed for all r >= 3 and 1 < d < r."

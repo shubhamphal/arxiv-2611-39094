@@ -1,0 +1,679 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareRobustCommand{\leandecl}[1]{\texttt{\frenchspacing #1}}
+
+\title[Base-cobase log-concavity, sub-$2^r$ rigidity, and whirl uniqueness]{Lorentzian base-cobase log-concavity, sub-$2^r$ rigidity,\\ and whirl uniqueness for matroids}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 05B35; Secondary 05C83}
+\keywords{Matroids, base-cobase pairs, wheels and whirls, Lorentzian polynomials, log-concavity, matroid minors, four-fans}
+
+\raggedbottom
+
+\begin{document}
+
+\begin{abstract}
+For a finite matroid $M$ of rank $r$ on $2r$ elements, let $\Delta(M)$ denote the number of unordered complementary basis pairs $\{B, E \setminus B\}$ of $M$; more generally, for distinct equicardinal independent sets $I_1, I_2$ of $M$, let $\Delta^M_{\{I_1, I_2\}}$ denote the number of unordered pairs $\{J_1, J_2\}$ of equicardinal independent sets with the same multiset union as $\{I_1, I_2\}$. Using a self-contained Lorentzian Hessian inequality for the basis generating polynomial of $M \oplus M$, we establish the universal contraction-deletion minor log-concavity bound $4\,\Delta((M / x) \setminus y)\,\Delta((M / y) \setminus x) \le \Delta(M)^2$ for all distinct elements $x, y \in E$ when $r \ge 2$, which implies $\Delta(M) \ge 2^{r-1}$ whenever $\Delta(M) > 0$. Combining this inequality with an exchange double-counting argument in ranks $4$ and $5$, adjacent-spoke orthogonality for girth and cogirth at least $4$ in rank $r \ge 6$, and a four-fan induction that eliminates twisted attachments via series doubling, we prove that every simple and cosimple rank-$r$ matroid ($r \ge 3$) on $2r$ elements with $\Delta(M) > 0$ satisfies $\Delta(M) \ge 2^r - 2$, with $\Delta(M) = 2^r - 2$ if and only if $M$ is isomorphic to the wheel matroid $W_r$ and $\Delta(M) = 2^r - 1$ if and only if $M$ is isomorphic to the whirl $\mathcal{W}_r$. By parity, this unconditionally confirms a conjecture of Ramirez Alfonsin and Stamate characterizing $\mathcal{W}_r$ for all $r \ge 3$, yields a necessary and sufficient criterion for $\mathcal{W}_r$-minors, shows that the sub-$2^r$ spectrum of positive values of $\Delta(M)$ in rank $r \ge 1$ is precisely $\{2^r - 2^k : 0 \le k < r\}$, classifies all matroids achieving $\Delta(M) = 2^r - 2$, and determines the exact basis-pair $\Delta$-spectra of $W_r$ and $\mathcal{W}_r$ for all $r \ge 3$, resolving two further questions of Ramirez Alfonsin and Stamate.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $M = (E, \mathcal{B})$ be a finite matroid of rank $r = r(M)$ with ground set $E$, basis family $\mathcal{B} = \mathcal{B}(M)$, and independent-set family $\mathcal{I} = \mathcal{I}(M)$; standard matroid terminology follows Oxley \cite{Oxley2011}. For equicardinal independent sets $I_1, I_2 \in \mathcal{I}$, define
+
+\begin{equation}\label{eq:1}
+\mathcal{D}^M_{\{I_1, I_2\}} = \bigl\{\{J_1, J_2\} \subseteq \mathcal{I} : |J_1| = |J_2| \text{ and } J_1 \uplus J_2 = I_1 \uplus I_2\bigr\}, \qquad \Delta^M_{\{I_1, I_2\}} = \bigl|\mathcal{D}^M_{\{I_1, I_2\}}\bigr|,
+\end{equation}
+
+where $A \uplus B$ denotes the multiset union of $A$ and $B$. For basis pairs $\{B_1, B_2\}$, the invariant $\Delta^M_{\{B_1, B_2\}}$ was introduced by Garcia-Marco and Ramirez Alfonsin \cite{GarciaMarcoRamirezAlfonsin2015} in their study of binomial generators and complete-intersection properties of matroid toric ideals. In \emph{Matroid minors: $M(K_4), U_{d,2d}, F_7$ and $F_7^*$} \cite{RamirezAlfonsinStamate2026}, authored by Jorge L. Ramirez Alfonsin and Dumitru I. Stamate, the authors extended $\Delta^M_{\{I_1, I_2\}}$ to arbitrary equicardinal independent sets, used it to give necessary and sufficient conditions for a matroid to have no minor isomorphic to $M(K_4)$, $U_{d, 2d}$, $F_7$, or $F_7^*$ \cite[Theorems~1.1, 1.3, 1.4, and 1.5]{RamirezAlfonsinStamate2026}, and introduced the class of $d$-pure and pure matroids \cite[Section~6, p.~15]{RamirezAlfonsinStamate2026}.
+
+A subset $B \subseteq E$ of a matroid $M$ is called a \emph{base-cobase} if both $B$ and $E \setminus B$ belong to $\mathcal{B}(M)$, equivalently if $B$ is simultaneously a basis of $M$ and a basis of the dual matroid $M^*$. Whenever $M$ admits at least one base-cobase, one necessarily has $|E| = 2r(M)$, and for $r(M) \ge 1$ the base-cobases partition into complementary pairs $\{B, E \setminus B\}$. We write
+
+\begin{equation}\label{eq:2}
+\Delta(M) = \bigl|\bigl\{\{B, E \setminus B\} : B \in \mathcal{B}(M) \text{ and } E \setminus B \in \mathcal{B}(M)\bigr\}\bigr|
+\end{equation}
+
+for the number of unordered complementary basis pairs of $M$, so that $2\,\Delta(M)$ is the number of vertices of the base-cobase graph of $M$ studied by Farber, Richter, and Shank \cite{FarberRichterShank1985}, Cordovil and Moreira \cite{CordovilMoreira1993}, and Knauer and Martinez-Sandoval \cite{KnauerMartinezSandoval2026}. By Edmonds's matroid partition theorem \cite{Edmonds1965}, a rank-$r$ matroid $M$ on $2r$ elements satisfies $\Delta(M) > 0$ if and only if $|S| \le 2\,r_M(S)$ for every $S \subseteq E$. For any distinct equicardinal independent sets $I_1, I_2 \in \mathcal{I}(M)$ satisfying $r_M(I_1 \cup I_2) = |I_1|$, the minor $N = (M|_{I_1 \cup I_2}) / (I_1 \cap I_2)$ has rank $d = |I_1 \setminus I_2|$ on $2d$ elements and satisfies $\Delta^M_{\{I_1, I_2\}} = \Delta(N)$; in particular, if $|E| = 2r$ with $r \ge 1$, then $\Delta^M_{\{B_1, B_2\}} = \Delta(M)$ for every pair of bases $B_1, B_2 \in \mathcal{B}(M)$ with $|B_1 \setminus B_2| = r$ \cite[Remark~6.2(ii), p.~15]{RamirezAlfonsinStamate2026}.
+
+For $r \ge 3$, let $W_r$ denote the rank-$r$ wheel matroid, defined as the cycle matroid of the wheel graph on $r + 1$ vertices obtained by joining a central hub vertex to every vertex of an $r$-cycle $C_r$, and let $\mathcal{W}_r$ denote the rank-$r$ whirl, obtained from $W_r$ by relaxing the unique circuit-hyperplane formed by the $r$ rim edges of $C_r$ (so $\mathcal{B}(\mathcal{W}_r) = \mathcal{B}(W_r) \cup \{E(C_r)\}$); both $W_r$ and $\mathcal{W}_r$ have $2r$ elements and play a foundational role in Tutte's wheels-and-whirls theorem \cite{Tutte1966}, Brylawski's series-parallel theory \cite{Brylawski1971}, Seymour's decomposition of regular matroids \cite{Seymour1980}, and the fan theory of Oxley and Wu \cite{OxleyWu2000}. Based on exhaustive computations in ranks $3$ and $4$, Ramirez Alfonsin and Stamate proposed the following uniqueness conjecture \cite[Conjecture~6.6, p.~16]{RamirezAlfonsinStamate2026}: up to isomorphism, $\mathcal{W}_r$ is the unique matroid $M$ of rank $r \ge 3$ on $2r$ elements admitting complementary bases $B_1, B_2$ (so $|B_1 \setminus B_2| = r$) with $\Delta^M_{\{B_1, B_2\}} = 2^r - 1$ (and hence having $\Delta^M_{\{B_1, B_2\}} = 2^r - 1$ for all such basis pairs). In the same section, based on computations for $3 \le r \le 6$, they asked in \cite[Question~6.4, p.~16]{RamirezAlfonsinStamate2026} whether every pair of bases $B_1, B_2$ of $W_r$ with $|B_1 \setminus B_2| = d > 0$ yields $2^r - 2$ for $d = r$, $2^{d-2}$ or $2^{d-1} - 2$ for $2 < d < r$, $2$ for $d = 2$, and $1$ for $d = 1$, and in \cite[Question~6.5, p.~16]{RamirezAlfonsinStamate2026} whether every pair of bases $B_1, B_2$ of $\mathcal{W}_r$ with $|B_1 \setminus B_2| = d > 0$ yields $2^r - 1$ for $d = r$, $2^{d-2}$ or $2^{d-1} - 1$ for $1 < d < r$, and $1$ for $d = 1$.
+
+\subsection{Main results}
+
+In this paper we resolve Conjecture~6.6, Question~6.4, and Question~6.5 of \cite{RamirezAlfonsinStamate2026} unconditionally for all $r \ge 3$, embedded within a sharp quantitative and structural theory of base-cobase counts below $2^r$. All definitions, lemmas, and theorems are formalized from first principles in Lean over Mathlib without unproved assumptions.
+
+Our first result is a universal minor log-concavity bound for $\Delta(M)$, derived from the Lorentzian signature of directional Hessians of matroid basis generating polynomials in the sense of Branden and Huh \cite{BrandenHuh2020} and Anari, Liu, Oveis Gharan, and Vinzant \cite{Anari2024}. For a matroid $M$ of rank $r \ge 2$ on $2r$ elements and distinct $x, y \in E$, define the normalized contraction-deletion count
+
+\begin{equation}\label{eq:3}
+d_M(x, y) = \bigl|\bigl\{\{A, R \setminus A\} : A \subseteq R,\ A \cup \{x\} \in \mathcal{B}(M),\ (R \setminus A) \cup \{x\} \in \mathcal{B}(M)\bigr\}\bigr|,
+\end{equation}
+
+where $R = E \setminus \{x, y\}$. Whenever $x$ is not a loop and $y$ is not a coloop of $M$, the minor $(M / x) \setminus y$ has rank $r - 1$ on the $(2r - 2)$-element set $R$ and satisfies $d_M(x, y) = \Delta((M / x) \setminus y)$; if $x$ is a loop or $y$ is a coloop of $M$, then $d_M(x, y) = 0$.
+
+\begin{theorem}[Lorentzian base-cobase minor log-concavity]\label{thm:lorentzian}
+Let $M$ be a finite matroid of rank $r \ge 2$ on a ground set $E$ of size $2r$. For all distinct elements $x, y \in E$,
+
+\begin{equation}\label{eq:4}
+4\,d_M(x, y)\,d_M(y, x) \le \Delta(M)^2.
+\end{equation}
+
+In particular, whenever $x, y$ are neither loops nor coloops of $M$, one has $4\,\Delta((M / x) \setminus y)\,\Delta((M / y) \setminus x) \le \Delta(M)^2$. Consequently, every finite matroid $M$ of rank $r \ge 1$ with $\Delta(M) > 0$ satisfies $\Delta(M) \ge 2^{r-1}$.
+
+\end{theorem}
+The exponential bound $\Delta(M) \ge 2^{r-1}$ in Theorem~\ref{thm:lorentzian} gives a direct Lorentzian proof of the base-cobase lower bound observed via parallel-series and graphic limits (and is attained with equality by the $r$-fold direct sum $U_{1, 2}^{\oplus r}$ as well as every connected hub-path-forest multigraph of rank $r$ on $2r$ edges). When $M$ is simple and cosimple, the threshold jumps by a factor of $2$, with wheels and whirls forming the unique exceptions below $2^r$.
+
+\begin{theorem}[Sub-$2^r$ rigidity of simple and cosimple matroids]\label{thm:rigidity}
+Let $r \ge 3$ and let $M$ be a simple and cosimple finite matroid of rank $r$ on $2r$ elements with $\Delta(M) > 0$. Then $\Delta(M) \ge 2^r - 2$. Moreover:
+
+\begin{enumerate}
+\item $\Delta(M) = 2^r - 2$ if and only if $M \cong W_r$.
+\item $\Delta(M) = 2^r - 1$ if and only if $M \cong \mathcal{W}_r$.
+
+\end{enumerate}
+Consequently, every finite matroid $M$ of rank $r \ge 2$ on $2r$ elements with $\Delta(M) > 0$ that is either simple or cosimple satisfies $\Delta(M) \ge 3 \cdot 2^{r-2}$, with equality in rank $2$ on $U_{2, 4}$ and in every rank $r \ge 3$ on the $(r - 2)$-fold parallel or series extensions of $U_{2, 4}$.
+
+\end{theorem}
+Note that the hypothesis $\Delta(M) > 0$ in Theorem~\ref{thm:rigidity} is indispensable: for instance, the direct sum $U_{2, 5} \oplus U_{4, 7}$ has rank $6$ on $12$ elements and is both simple and cosimple, yet violates $|S| \le 2\,r_M(S)$ on the $U_{2, 5}$ summand and therefore has $\Delta = 0$. Furthermore, the threshold $2^r$ is tight for every $r \ge 3$: the ternary spike and generalized parallel-connection families, as well as the direct sum $W_3 \oplus W_3$ ($\Delta = 2 \cdot 6 \cdot 6 = 72 > 64$) and the regular matroid $R_{10}$ of rank $5$ on $10$ elements (which has girth $4$, cogirth $4$, and $\Delta(R_{10}) = 36 > 32$ \cite[Table~1, p.~16]{RamirezAlfonsinStamate2026}), satisfy $\Delta(M) \ge 2^r$, while in rank $3$ on $6$ elements the six simple and cosimple matroids are $W_3$ ($\Delta = 6$), $\mathcal{W}_3$ ($\Delta = 7$), $Q_6$ ($\Delta = 8$), $R_6$ ($\Delta = 9$, with two complementary $3$-circuits), $P_6$ ($\Delta = 9$, with a single $3$-circuit), and $U_{3, 6}$ ($\Delta = 10$).
+
+Because parallel and series pairs double $\Delta(M)$ (Lemma~\ref{lem:reductions}), any matroid of rank $r \ge 3$ with $\Delta(M) = 2^r - 1$ is forced by oddness to have neither loops, coloops, $2$-circuits, nor $2$-cocircuits, and is therefore automatically simple and cosimple. Theorem~\ref{thm:rigidity} thus settles \cite[Conjecture~6.6, p.~16]{RamirezAlfonsinStamate2026} in full and yields a complete companion minor characterization parallel to \cite[Theorem~1.3]{RamirezAlfonsinStamate2026}.
+
+\begin{theorem}[Whirl uniqueness and $\mathcal{W}_r$-minor detection; proof of Conjecture~6.6 of {\cite{RamirezAlfonsinStamate2026}}]\label{thm:whirl}
+Let $r \ge 3$.
+
+\begin{enumerate}
+\item A finite matroid $M$ of rank $r$ on $2r$ elements admits bases $B_1, B_2 \in \mathcal{B}(M)$ with $|B_1 \setminus B_2| = r$ and $\Delta^M_{\{B_1, B_2\}} = 2^r - 1$ (in which case $\Delta^M_{\{B_1, B_2\}} = 2^r - 1$ holds for every pair of bases $B_1, B_2$ with $|B_1 \setminus B_2| = r$) if and only if $M \cong \mathcal{W}_r$.
+\item An arbitrary finite matroid $M$ has a minor isomorphic to $\mathcal{W}_r$ if and only if there exist equicardinal independent sets $I_1, I_2 \in \mathcal{I}(M)$ such that $|I_1 \setminus I_2| = r$, $r_M(I_1 \cup I_2) = |I_1|$, and $\Delta^M_{\{I_1, I_2\}} = 2^r - 1$.
+
+\end{enumerate}
+\end{theorem}
+Iterating parallel and series doubling against Theorem~\ref{thm:rigidity} determines the entire sub-$2^r$ spectrum of positive base-cobase counts in every rank and classifies all matroids at the second-highest sub-$2^r$ level $2^r - 2$ (explaining and generalizing the non-uniqueness remark for $r = 3$ in \cite[p.~16]{RamirezAlfonsinStamate2026}).
+
+\begin{theorem}[Exact sub-$2^r$ dyadic spectrum and classification of $\Delta(M) = 2^r - 2$]\label{thm:dyadic}
+\leavevmode
+
+\begin{enumerate}
+\item Every finite matroid $M$ of rank $r \ge 1$ with $0 < \Delta(M) < 2^r$ has $\Delta(M) = 2^r - 2^k$ for some $0 \le k < r$. Conversely, for all $r \ge 1$ and $0 \le k < r$, there is a rank-$r$ matroid on $2r$ elements with $\Delta = 2^r - 2^k$, namely $N \oplus U_{1, 2}^{\oplus k}$ where $N$ equals $U_{1, 2}$ for $r - k = 1$, $U_{2, 4}$ for $r - k = 2$, and $\mathcal{W}_{r-k}$ for $r - k \ge 3$.
+\item If $r \ge 3$ and $M$ is a finite matroid of rank $r$ on $2r$ elements, then $\Delta(M) = 2^r - 2$ holds if and only if either $M \cong W_r$, or some distinct elements $x, y$ form a $2$-circuit or $2$-cocircuit whose minor $(M / x) \setminus y$ is isomorphic to $U_{2, 4}$ (when $r = 3$) or $\mathcal{W}_{r-1}$ (when $r \ge 4$).
+
+\end{enumerate}
+\end{theorem}
+Finally, by analyzing all contraction-deletion quotients $(W_r|_{B_1 \cup B_2}) / (B_1 \cap B_2)$ and tracking the relaxation of the rim circuit-hyperplane, we determine the exact basis-pair $\Delta$-spectra of $W_r$ and $\mathcal{W}_r$ for all $r \ge 3$ and all $1 \le d \le r$, completely resolving Questions~6.4 and~6.5 of \cite{RamirezAlfonsinStamate2026}.
+
+\begin{theorem}[Exact basis-pair $\Delta$-spectra of wheels and whirls; resolution of Questions~6.4 and~6.5 of {\cite{RamirezAlfonsinStamate2026}}]\label{thm:spectra}
+Let $r \ge 3$ and $1 \le d \le r$.
+
+\begin{enumerate}
+\item For the wheel matroid $W_r$, the set of values $\Delta^{W_r}_{\{B_1, B_2\}}$ attained over all pairs of bases $B_1, B_2 \in \mathcal{B}(W_r)$ with $|B_1 \setminus B_2| = d$ is
+\begin{equation}\label{eq:5}
+\bigl\{\Delta^{W_r}_{\{B_1, B_2\}} : B_1, B_2 \in \mathcal{B}(W_r),\ |B_1 \setminus B_2| = d\bigr\} = \begin{cases} \{1\} & \text{if } d = 1, \\ \{2\} & \text{if } d = 2, \\ \{2^{d-1},\, 2^d - 2\} & \text{if } 2 < d < r, \\ \{2^r - 2\} & \text{if } d = r. \end{cases}
+\end{equation}
+\item For the whirl $\mathcal{W}_r$, the set of values $\Delta^{\mathcal{W}_r}_{\{B_1, B_2\}}$ attained over all pairs of bases $B_1, B_2 \in \mathcal{B}(\mathcal{W}_r)$ with $|B_1 \setminus B_2| = d$ is
+\begin{equation}\label{eq:6}
+\bigl\{\Delta^{\mathcal{W}_r}_{\{B_1, B_2\}} : B_1, B_2 \in \mathcal{B}(\mathcal{W}_r),\ |B_1 \setminus B_2| = d\bigr\} = \begin{cases} \{1\} & \text{if } d = 1, \\ \{2^{d-1},\, 2^d - 1\} & \text{if } 1 < d < r, \\ \{2^r - 1\} & \text{if } d = r. \end{cases}
+\end{equation}
+\item In particular, Question~6.4 of \cite{RamirezAlfonsinStamate2026} has a negative answer as printed for every $r \ge 4$ (for every $2 < d < r$, basis pairs with $|B_1 \setminus B_2| = d$ exist and none satisfies $\Delta^{W_r}_{\{B_1, B_2\}} \in \{2^{d-2}, 2^{d-1} - 2\}$, as $\{2^{d-1}, 2^d - 2\} \cap \{2^{d-2}, 2^{d-1} - 2\} = \emptyset$), and Question~6.5 of \cite{RamirezAlfonsinStamate2026} has a negative answer as printed for every $r \ge 3$ (for every $1 < d < r$, basis pairs with $|B_1 \setminus B_2| = d$ exist and none satisfies $\Delta^{\mathcal{W}_r}_{\{B_1, B_2\}} \in \{2^{d-2}, 2^{d-1} - 1\}$, as $\{2^{d-1}, 2^d - 1\} \cap \{2^{d-2}, 2^{d-1} - 1\} = \emptyset$); once the off-by-one exponent shift in the intermediate branch is corrected from $d - 1$ to $d$, both two-value formulas hold for every $r \ge 3$.
+
+\end{enumerate}
+\end{theorem}
+For illustration, when $r = 4$ and $d = 3$ one finds $\Delta^{W_4} \in \{4, 6\}$ (whereas $2^{d-2} = 2^{d-1} - 2 = 2$); when $r = 3$ and $d = 2$ one finds $\Delta^{\mathcal{W}_3} \in \{2, 3\}$ (whereas $2^{d-2} = 2^{d-1} - 1 = 1$, confirming also that $\mathcal{W}_3$ is already not $2$-pure); and when $r = 5$ one obtains $\{1\}, \{2\}, \{4, 6\}, \{8, 14\}, \{30\}$ for $W_5$ and $\{1\}, \{2, 3\}, \{4, 7\}, \{8, 15\}, \{31\}$ for $\mathcal{W}_5$ across $d = 1, 2, 3, 4, 5$.
+
+\subsection{Proof overview and organization}
+
+Our proof of Theorem~\ref{thm:rigidity} avoids any appeal to deep unformalized matroid decomposition theorems and rests on the interaction of four ingredients:
+
+\begin{enumerate}
+\item \textbf{Edmonds partition and contraction-deletion reductions (Section 2).} We prove Edmonds's two-basis criterion from scratch by shortest-path augmentation in the bipartite exchange digraph, deduce that $\Delta((M / x) \setminus y) > 0$ for all $x \ne y$ whenever $M$ is simple, cosimple, and free of proper nonempty tight sets ($|S| = 2\,r_M(S)$), and establish the exact reduction identities for parallel pairs ($\Delta(M) = 2\,\Delta((M / x) \setminus y)$), series pairs ($\Delta(M) = 2\,\Delta((M / x) \setminus y)$), tight sets ($\Delta(M) = 2\,\Delta(M|_S)\,\Delta(M / S)$), and triangles $\{a, b, c\}$ ($\Delta(M) = \Delta((M / a) \setminus b) + \Delta((M / b) \setminus c) + \Delta((M / c) \setminus a)$, together with the deletion symmetry $\Delta((M / a) \setminus b) = \Delta((M / a) \setminus c)$).
+\item \textbf{Lorentzian minor log-concavity (Section 3).} Without appealing to external Lorentzian polynomial machinery, we give a direct inductive spectral proof that at strictly positive weights the directional Hessians of the basis generating polynomial of any finite matroid of rank $d \ge 2$ satisfy the reverse Cauchy--Schwarz inequality $(u^{\mathsf{T}} H u)(w^{\mathsf{T}} H w) \le (u^{\mathsf{T}} H w)^2$. The induction combines contraction of single non-loop elements, Cauchy--Schwarz aggregation via Euler's identity, and the Perron--Frobenius connectedness of the basis exchange graph on any connected component to control the unique positive eigenvalue via Weyl--Courant dimension counting. Specializing to the rank-$2r$ direct sum $N = M \oplus M$ on $E \times \{0, 1\}$, differentiating in the $2r - 2$ coordinate-pair directions $v_e = \mathbf{1}_{(e, 0)} + \mathbf{1}_{(e, 1)}$ for $e \in E \setminus \{x, y\}$ (via a positive perturbation $v_e + t\,\mathbf{1}$ as $t \downarrow 0$), and evaluating the limiting $2 \times 2$ quadratic form on $(v_x, v_y)$ gives entries $4\,d_M(x, y)$, $4\,d_M(y, x)$, and off-diagonal entry $2\,\Delta(M)$, yielding \eqref{eq:4} directly.
+\item \textbf{Elimination of girth and cogirth at least $4$ (Section 5).} If $M$ has neither triangles nor triads, then every contraction-deletion minor $(M / x) \setminus y$ is automatically simple and cosimple, so induction implies $\Delta((M / x) \setminus y) \ge 2^{r-1} - 2$. For $r \ge 6$, Theorem~\ref{thm:lorentzian} already forces $\Delta(M) \ge 2^r$ as soon as there exists a single pair $x \ne y$ with neither $(M / x) \setminus y$ nor $(M / y) \setminus x$ in $\{W_{r-1}, \mathcal{W}_{r-1}\}$ (since $4 \cdot 2^{r-1} \cdot 2^{r-1} = (2^r)^2$ and $(2^r - 1)^2 < 4 \cdot 2^{r-1} \cdot 2^{r-1}$). Assuming some $(M / x) \setminus y$ is isomorphic to $W_s$ or $\mathcal{W}_s$ with $s = r - 1 \ge 5$, we pick two consecutive spokes $f_0, f_1$ of $(M / x) \setminus y$ and show by $4$-circuit and $4$-cocircuit orthogonality across all triangles and triads of $W_s$ or $\mathcal{W}_s$ that $(M / f_0) \setminus f_1$ cannot be isomorphic to $W_s$ or $\mathcal{W}_s$; by reflection symmetry of $W_s$ and $\mathcal{W}_s$, neither can $(M / f_1) \setminus f_0$, closing $r \ge 6$. For $r \in \{4, 5\}$, however, $(2^{r-1} - 2) = 6, 14$ is small enough that every minor can be a wheel (as happens for $R_{10}$ at $r = 5$, whose contraction-deletion minors are all $W_4$ with $\Delta = 14$). We close $r = 4$ and $r = 5$ by a self-dual symmetric-exchange double count (applying Woodall--Brualdi symmetric basis exchange \cite{Woodall1974}) on complementary basis pairs, proving $\Delta(M) \ge 19 > 16$ for $r = 4$ and $\Delta(M) \ge 36 > 32$ for $r = 5$, the latter attained with equality by $R_{10}$.
+\item \textbf{Wheels, whirls, and four-fan reconstruction with twisted-attachment exclusion (Sections 4 and 6).} Once $M$ (or $M^*$, using self-duality of $W_r$ and $\mathcal{W}_r$) contains a triangle $T_1 = \{a, b, c\}$ and satisfies $0 < \Delta(M) < 2^r$, tight-set absence and the $3 \cdot 2^{r-3}$ simple-or-cosimple bound locate a four-fan around $T_1$: a triad $K_1 = \{b, c, d\}$, a second triangle $T_2 = \{c, d, v\}$, and a second triad $K_0 = \{u, a, b\}$ such that $N = (M / b) \setminus c$ is both simple and cosimple, with $\Delta(M) = \Delta((M / a) \setminus b) + \Delta(N) + \Delta((M / c) \setminus b)$. Induction gives $\Delta(N) \ge 2^{r-1} - 2$ and Theorem~\ref{thm:lorentzian} gives $\Delta((M / a) \setminus b), \Delta((M / c) \setminus b) \ge 2^{r-2}$, yielding $\Delta(M) \ge 2^r - 2$ immediately. In the equality cases $\Delta(M) \in \{2^r - 2, 2^r - 1\}$, $N$ is isomorphic to $W_{r-1}$ or $\mathcal{W}_{r-1}$, and a six-case basis determination shows that $M$ is uniquely determined by $N$ and the labeled triple $(a, d, v)$ inside the projected triangle $\{a, d, v\}$ of $N$. A subtle obstruction occurs when $a$ and $d$ swap roles (with $a$ landing on the rim edge $e_0$ and $d$ on the spoke $f_0$ of $N$), which produces a genuinely non-isomorphic simple and cosimple matroid of base-cobase count $2^r + 2^{r-2} - 6$ (over $W_{r-1}$ for $r \ge 5$) or $2^r + 2^{r-2} - 3$ (over $\mathcal{W}_{r-1}$ for $r \ge 4$). For $N = W_3 = M(K_4)$, the tetrahedral symmetry of $K_4$ absorbs this swap and still gives $W_4$; in every other case we eliminate it using the exact series-doubling identity $\Delta((M / a) \setminus b) = 2\,\Delta((N / a) \setminus d) \le 2^{r-2} + 1$, which contradicts $\Delta((\mathcal{W}_3 / e_0) \setminus f_0) = \Delta(U_{2, 4}) = 3$ for $r = 4$ and $\Delta((N / e_0) \setminus f_0) \ge 2^{r-2} - 2$ for $r \ge 5$.
+
+\end{enumerate}
+Sections 7 and 8 deduce Theorems~\ref{thm:whirl}, \ref{thm:dyadic}, and~\ref{thm:spectra}, and Section 9 documents the Lean formalization and its correspondence to the theorems of this paper.
+
+\section{Preliminaries, Edmonds's Criterion, and Reduction Identities}
+
+A finite matroid $M = (E, \mathcal{B})$ on a finite set $E$ is specified by a nonempty family $\mathcal{B} \subseteq 2^E$ satisfying the basis exchange property: for all $B_1, B_2 \in \mathcal{B}$ and $x \in B_1 \setminus B_2$, there exists $y \in B_2 \setminus B_1$ with $(B_1 \setminus \{x\}) \cup \{y\} \in \mathcal{B}$. All bases have the same cardinality $r(M)$, the independent sets are $\mathcal{I}(M) = \{I \subseteq E : I \subseteq B \text{ for some } B \in \mathcal{B}\}$, the rank function is $r_M(S) = \max\{|I| : I \subseteq S,\ I \in \mathcal{I}(M)\}$, and $r_M$ is monotone, bounded by $|S|$, and submodular: $r_M(S \cup T) + r_M(S \cap T) \le r_M(S) + r_M(T)$. The dual matroid $M^*$ on $E$ has bases $\{E \setminus B : B \in \mathcal{B}(M)\}$, rank $r(M^*) = |E| - r(M)$, and dual rank function $r_{M^*}(S) = |S| + r_M(E \setminus S) - r(M)$, with $(M^*)^* = M$.
+
+A \emph{circuit} of $M$ is a minimal dependent set $C \subseteq E$, and a \emph{cocircuit} of $M$ is a circuit of $M^*$. Circuits satisfy strong elimination, every circuit $C$ and cocircuit $K$ obey orthogonality $|C \cap K| \ne 1$, and we have the symmetric basis exchange property \cite{Woodall1974}: for all $B_1, B_2 \in \mathcal{B}(M)$ and $x \in B_1 \setminus B_2$, there exists $y \in B_2 \setminus B_1$ such that both $(B_1 \setminus \{x\}) \cup \{y\}$ and $(B_2 \setminus \{y\}) \cup \{x\}$ belong to $\mathcal{B}(M)$. A matroid $M$ is \emph{simple} if every circuit has size at least $3$, \emph{cosimple} if every cocircuit has size at least $3$, of \emph{girth at least $4$} if every circuit has size at least $4$, and of \emph{cogirth at least $4$} if every cocircuit has size at least $4$.
+
+For $S \subseteq E$, the restriction $M|_S$ on $S$ has independent sets $\{I \subseteq S : I \in \mathcal{I}(M)\}$ and rank $r_M(S)$; deletion is $M \setminus S = M|_{E \setminus S}$; and the contraction $M / S$ on $E \setminus S$ has rank $r(M) - r_M(S)$ and bases $\{B \subseteq E \setminus S : B \cup J \in \mathcal{B}(M)\}$ for any (equivalently, every) basis $J$ of $M|_S$, with $(M / S)^* \cong M^* \setminus S$. For distinct $x, y \in E$, we write $(M / x) \setminus y = (M / \{x\})|_{E \setminus \{x, y\}}$ on $E \setminus \{x, y\}$. When $\{x\} \in \mathcal{I}(M)$ and $r_M(E \setminus \{y\}) = r(M)$ (in particular, when $M$ is simple and cosimple), $(M / x) \setminus y$ has rank $r(M) - 1$, bases $\{A \subseteq E \setminus \{x, y\} : A \cup \{x\} \in \mathcal{B}(M)\}$, and satisfies $((M / x) \setminus y)^* \cong (M^* / y) \setminus x$. A circuit $C'$ of $(M / x) \setminus y$ yields a circuit $C$ of $M$ with $C' \subseteq C \subseteq C' \cup \{x\}$, and dually a cocircuit $K'$ of $(M / x) \setminus y$ yields a cocircuit $K$ of $M$ with $K' \subseteq K \subseteq K' \cup \{y\}$. In particular, if $M$ has girth at least $4$ (respectively, cogirth at least $4$) and is simple and cosimple, then $(M / x) \setminus y$ is simple (respectively, cosimple) for all $x \ne y$.
+
+Let $\mathcal{BC}(M) = \{B \in \mathcal{B}(M) : E \setminus B \in \mathcal{B}(M)\}$. When $|E| > 0$, complementation is a fixed-point-free involution on $\mathcal{BC}(M)$, so $|\mathcal{BC}(M)| = 2\,\Delta(M)$, and $\Delta(M^*) = \Delta(M)$. Moreover, if $\Delta(M) > 0$, then $|E| = 2\,r(M)$ and neither $M$ nor $M^*$ has a loop.
+
+\begin{lemma}[Minor reduction of $\Delta^M_{\{I_1, I_2\}}$]\label{lem:minor-red}
+Let $I_1, I_2 \in \mathcal{I}(M)$ be distinct equicardinal independent sets with $r_M(I_1 \cup I_2) = |I_1|$. Setting $U = I_1 \cup I_2$, $K = I_1 \cap I_2$, and $N = (M|_U) / K$, one has $\Delta^M_{\{I_1, I_2\}} = \Delta(N)$. In particular, if $|E| = 2r$ with $r = r(M) \ge 1$ and $B_1, B_2 \in \mathcal{B}(M)$ satisfy $|B_1 \setminus B_2| = r$, then $\Delta^M_{\{B_1, B_2\}} = \Delta(M)$.
+
+\end{lemma}
+\begin{proof}
+A pair $(J_1, J_2) \in \mathcal{I}(M)^2$ with $|J_1| = |J_2|$ satisfies $J_1 \uplus J_2 = I_1 \uplus I_2$ if and only if $J_1 \cup J_2 = U$, $J_1 \cap J_2 = K$, and $|J_1| = |J_2| = |I_1|$. Since $K \in \mathcal{I}(M|_U)$ and $r_M(U) = |I_1|$, writing $J_1 = A \cup K$ and $J_2 = ((U \setminus K) \setminus A) \cup K$ gives a bijection between such ordered pairs $(J_1, J_2)$ and $\mathcal{BC}(N)$ commuting with $(J_1, J_2) \mapsto (J_2, J_1)$ and $A \mapsto (U \setminus K) \setminus A$. Since $|U \setminus K| = 2\,|I_1 \setminus I_2| > 0$, dividing by $2$ yields $\Delta^M_{\{I_1, I_2\}} = \Delta(N)$. When $|E| = 2r$ and $|B_1 \setminus B_2| = r$, one has $K = \emptyset$ and $U = E$, so $N \cong M$.
+\end{proof}
+
+\begin{lemma}[Edmonds's two-basis criterion and minor positivity]\label{lem:edmonds}
+Let $M$ be a finite matroid on $E$ with $|E| = 2\,r(M)$.
+
+\begin{enumerate}
+\item One has $\Delta(M) > 0$ if and only if $|S| \le 2\,r_M(S)$ for every $S \subseteq E$.
+\item Suppose $r(M) \ge 2$, $M$ is simple and cosimple, and $|S| < 2\,r_M(S)$ for every nonempty proper subset $S \subsetneq E$. Then $\Delta((M / x) \setminus y) > 0$ for all distinct $x, y \in E$.
+
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), if $B \in \mathcal{BC}(M)$ and $S \subseteq E$, then $S \cap B$ and $S \cap (E \setminus B)$ are disjoint independent subsets of $S$, so $|S| = |S \cap B| + |S \cap (E \setminus B)| \le 2\,r_M(S)$. Conversely, assume $|S| \le 2\,r_M(S)$ for all $S \subseteq E$, and choose disjoint $I_1, I_2 \in \mathcal{I}(M)$ maximizing $|I_1| + |I_2|$. If $|I_1| + |I_2| < |E|$, pick $u_0 \in E \setminus (I_1 \cup I_2)$. Define a directed step $x \to y$ whenever $y \in I_\varepsilon$, $x \notin I_\varepsilon$, and $(I_\varepsilon \setminus \{y\}) \cup \{x\} \in \mathcal{I}(M)$ for some $\varepsilon \in \{1, 2\}$, and call $z \in E$ a target if $z \notin I_\varepsilon$ and $I_\varepsilon \cup \{z\} \in \mathcal{I}(M)$ for some $\varepsilon \in \{1, 2\}$.
+
+We first note the chordless multi-swap property: if $I \in \mathcal{I}(M)$, $(a_0, \ldots, a_{k-1})$ are distinct elements outside $I$, and $f(0), \ldots, f(k-1) \in I$ satisfy $(I \setminus \{f(i)\}) \cup \{a_i\} \in \mathcal{I}(M)$ for all $i$ while $(I \setminus \{f(i)\}) \cup \{a_j\} \notin \mathcal{I}(M)$ whenever $i < j$, then $f(0), \ldots, f(k-1)$ are distinct and $(I \setminus \{f(0), \ldots, f(k-1)\}) \cup \{a_0, \ldots, a_{k-1}\} \in \mathcal{I}(M)$. Indeed, by induction on $k$, set $I' = (I \setminus \{f(0)\}) \cup \{a_0\}$. For $j \ge 1$, the unique circuit $C \subseteq I \cup \{a_j\}$ contains $a_j$ and $f(j)$ and avoids $f(0)$ (since $(I \setminus \{f(0)\}) \cup \{a_j\}$ is dependent), so $C \subseteq I' \cup \{a_j\}$ eliminates $f(j)$ to prove $f(j) \ne f(0)$ and $(I' \setminus \{f(j)\}) \cup \{a_j\} \in \mathcal{I}(M)$; moreover, if $(I' \setminus \{f(j_1)\}) \cup \{a_{j_2}\} \in \mathcal{I}(M)$ for $1 \le j_1 < j_2$, then the circuit $C \subseteq I \cup \{a_{j_2}\}$ would avoid both $f(0)$ and $f(j_1)$ and thus lie inside $(I' \setminus \{f(j_1)\}) \cup \{a_{j_2}\}$, a contradiction.
+
+If some target is reachable from $u_0$, choose a shortest walk $u_0 = w_m \to w_{m-1} \to \ldots \to w_0$ to a target $w_0$. Minimality ensures that $w_0, \ldots, w_m$ are distinct, no $w_t$ ($t > 0$) is a target, the steps have no forward chords $w_b \to w_a$ ($b > a + 1$), and consecutive steps strictly alternate between $I_1$ and $I_2$ (as $w_{t+1} \notin I_\varepsilon$ and $w_t \in I_\varepsilon$ along an $I_\varepsilon$-step). Partitioning the steps into the two alternating index sets and applying the chordless multi-swap property (including the augmented $I_{\varepsilon_0} \cup \{w_0\}$ on the side where $w_0$ is a target) produces disjoint independent sets $I_1', I_2'$ with $|I_1'| + |I_2'| = |I_1| + |I_2| + 1$, contradicting maximality. If no target is reachable from $u_0$, let $S$ be the set of all vertices reachable from $u_0$. Then for each $\varepsilon \in \{1, 2\}$ and every $x \in S \setminus I_\varepsilon$, $I_\varepsilon \cup \{x\}$ is dependent and its fundamental circuit lies inside $S \cap I_\varepsilon \cup \{x\}$, so $r_M(S) = |S \cap I_1| = |S \cap I_2|$. Since $u_0 \in S \setminus (I_1 \cup I_2)$ and $I_1 \cap I_2 = \emptyset$, this gives $|S| \ge |S \cap I_1| + |S \cap I_2| + 1 = 2\,r_M(S) + 1$, contradiction. Hence $|I_1| + |I_2| = 2\,r(M)$, forcing $|I_1| = |I_2| = r(M)$ and $I_2 = E \setminus I_1 \in \mathcal{B}(M)$.
+
+For (2), set $N = (M / x) \setminus y$ on $R = E \setminus \{x, y\}$, so $r(N) = r(M) - 1$ and $|R| = 2\,r(N)$. For any $T \subseteq R$, $r_N(T) = r_M(T \cup \{x\}) - 1$. If $T = \emptyset$, then $|T| = 0 \le 2\,r_N(T)$. If $T = R$, then $T \cup \{x\} = E \setminus \{y\}$ has rank $r(M)$ because $M$ is cosimple, so $2\,r_N(R) = 2(r(M) - 1) = |R|$. Otherwise $T \cup \{x\}$ is nonempty and proper in $E$ (as $y \notin T \cup \{x\}$), and $|T \cup \{x\}| \ge 2$ implies $|T \cup \{x\}| \le 2\,r_M(T \cup \{x\}) - 1$, hence $|T| = |T \cup \{x\}| - 1 \le 2(r_M(T \cup \{x\}) - 1) = 2\,r_N(T)$. Thus $\Delta(N) > 0$ by (1).
+\end{proof}
+
+\begin{lemma}[Parallel, series, tight-set, and triangle reduction identities]\label{lem:reductions}
+Let $M$ be a finite matroid of rank $r$ on $E$ with $|E| = 2r$.
+
+\begin{enumerate}
+\item \textup{(Parallel and series doubling.)} Suppose $r \ge 2$ and $x \ne y$ in $E$. If $\{x, y\}$ is a $2$-circuit of $M$, or if $\{x, y\}$ is a $2$-cocircuit of $M$, then $\Delta(M) = 2\,\Delta((M / x) \setminus y)$. Moreover, if $\{x, y\}$ is a $2$-circuit and $M$ is cosimple, then $(M / x) \setminus y$ is cosimple.
+\item \textup{(Tight-set factorization.)} If $S \subsetneq E$ is a nonempty proper subset with $|S| = 2\,r_M(S)$, then $\Delta(M) = 2\,\Delta(M|_S)\,\Delta(M / S)$.
+\item \textup{(Triangle identity and symmetry.)} Suppose $r \ge 2$, $M$ is simple and cosimple, and $\{a, b, c\}$ is a $3$-circuit of $M$. Then
+\begin{equation}\label{eq:7}
+\Delta(M) = \Delta((M / a) \setminus b) + \Delta((M / b) \setminus c) + \Delta((M / c) \setminus a),
+\end{equation}
+and $\Delta((M / a) \setminus b) = \Delta((M / a) \setminus c)$ (and cyclically).
+
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Assume $\{x, y\}$ is a $2$-circuit; if $\Delta(M) = 0$ and $\Delta((M / x) \setminus y) = 0$ equality is immediate, while otherwise $\{x\}$ and $\{y\}$ are independent and replacing $x$ by $y$ gives a rank-preserving exchange: for any $X \subseteq E \setminus \{x, y\}$, $X \cup \{x\} \in \mathcal{B}(M)$ if and only if $X \cup \{y\} \in \mathcal{B}(M)$. Furthermore, no $B \in \mathcal{BC}(M)$ contains both $x$ and $y$ (since $\{x, y\}$ is dependent) or omits both (since $E \setminus B$ cannot contain both). Hence $B \in \mathcal{BC}(M)$ satisfies either $x \in B, y \notin B$ or $y \in B, x \notin B$, and in each case $A = B \cap (E \setminus \{x, y\})$ runs bijectively over $\mathcal{BC}((M / x) \setminus y)$. Thus $|\mathcal{BC}(M)| = 2\,|\mathcal{BC}((M / x) \setminus y)|$, giving $\Delta(M) = 2\,\Delta((M / x) \setminus y)$. If $M$ is cosimple and $K'$ were a cocircuit of $(M / x) \setminus y$ with $|K'| \le 2$, its lift $K$ to $M$ would satisfy $K' \subseteq K \subseteq K' \cup \{y\}$ and $|K| \ge 3$, forcing $|K'| = 2$, $y \in K$, and $x \notin K$, which contradicts $|K \cap \{x, y\}| \ne 1$. If $\{x, y\}$ is a $2$-cocircuit, apply the parallel case to $M^*$ and use $((M^* / x) \setminus y)^* \cong (M / y) \setminus x$, noting that swapping $x$ and $y$ gives $\Delta((M / y) \setminus x) = \Delta((M / x) \setminus y)$.
+
+(2) For any $B \in \mathcal{BC}(M)$, both $B \cap S$ and $(E \setminus B) \cap S$ are independent subsets of $S$ of total size $|S| = 2\,r_M(S)$, so each has size $r_M(S)$ and belongs to $\mathcal{BC}(M|_S)$. Consequently, $B \setminus S$ and $(E \setminus B) \setminus S$ have size $r - r_M(S)$ and, joined to the respective $M|_S$-bases $B \cap S$ and $(E \setminus B) \cap S$, lie in $\mathcal{B}(M)$, hence belong to $\mathcal{BC}(M / S)$. Conversely, any $(A_1, A_2) \in \mathcal{BC}(M|_S) \times \mathcal{BC}(M / S)$ reconstructs $B = A_1 \cup A_2 \in \mathcal{BC}(M)$ uniquely. Thus $2\,\Delta(M) = |\mathcal{BC}(M)| = |\mathcal{BC}(M|_S)|\,|\mathcal{BC}(M / S)| = 4\,\Delta(M|_S)\,\Delta(M / S)$, whence $\Delta(M) = 2\,\Delta(M|_S)\,\Delta(M / S)$.
+
+(3) No $B \in \mathcal{BC}(M)$ contains all three of $a, b, c$ or none of them, so every unordered pair $\{B, E \setminus B\}$ contains a unique representative $B$ with $|B \cap \{a, b, c\}| = 1$. Consequently, $\Delta(M) = |\mathcal{F}_a| + |\mathcal{F}_b| + |\mathcal{F}_c|$, where $\mathcal{F}_u = \{B \in \mathcal{BC}(M) : B \cap \{a, b, c\} = \{u\}\}$ for $u \in \{a, b, c\}$. Writing $R_{ab} = E \setminus \{a, b\}$, we show $|\mathcal{F}_a| = \Delta((M / a) \setminus b)$. Indeed, let $B \in \mathcal{BC}(M)$ satisfy $a \in B$ and $b, c \notin B$, so $c \in E \setminus B$. Setting $A = B \setminus \{a\} \subseteq E \setminus \{a, b\}$, we have $A \cup \{a\} = B \in \mathcal{B}(M)$, while $E \setminus B = (R_{ab} \setminus A) \cup \{b\}$ with $c \in R_{ab} \setminus A$; because $\{a, b, c\}$ is a $3$-circuit containing $c \in R_{ab} \setminus A$, replacing $b$ by $a$ preserves rank and shows $(R_{ab} \setminus A) \cup \{a\} \in \mathcal{B}(M)$. Conversely, for every $A \in \mathcal{BC}((M / a) \setminus b)$, the element $c \in R_{ab}$ lies in either $R_{ab} \setminus A$ (yielding $B = A \cup \{a\}$ with $B \cap \{a, b, c\} = \{a\}$) or $A$ (yielding $B = (R_{ab} \setminus A) \cup \{a\}$ with $B \cap \{a, b, c\} = \{a\}$). Hence the number of $B \in \mathcal{BC}(M)$ with $B \cap \{a, b, c\} = \{a\}$ equals $\Delta((M / a) \setminus b)$. By the identical bijection with $b$ and $c$ interchanged, $|\mathcal{F}_a| = \Delta((M / a) \setminus c)$, and cyclically $|\mathcal{F}_b| = \Delta((M / b) \setminus c) = \Delta((M / b) \setminus a)$ and $|\mathcal{F}_c| = \Delta((M / c) \setminus a) = \Delta((M / c) \setminus b)$. Summing $|\mathcal{F}_a| + |\mathcal{F}_b| + |\mathcal{F}_c|$ yields \eqref{eq:7}.
+\end{proof}
+
+\section{Lorentzian Basis Hessians and Universal Minor Log-Concavity}
+
+In this section we prove Theorem~\ref{thm:lorentzian} from first principles, using only the spectral theorem for real symmetric matrices and elementary basis exchange. Call a real symmetric matrix $Q \in \mathbb{R}^{\beta \times \beta}$ \emph{Lorentzian} if it satisfies the reverse Cauchy--Schwarz inequality
+
+\begin{equation}\label{eq:8}
+(u^{\mathsf{T}} Q u)(w^{\mathsf{T}} Q w) \le (u^{\mathsf{T}} Q w)^2 \qquad \text{for all } u, w \in \mathbb{R}^\beta \text{ with } w^{\mathsf{T}} Q w > 0,
+\end{equation}
+
+together with the unconditional inequality $(u^{\mathsf{T}} Q u)(w^{\mathsf{T}} Q w) \le (u^{\mathsf{T}} Q w)^2$ whenever $Q$ has nonnegative entries and $u, w \in \mathbb{R}_{\ge 0}^\beta$.
+
+\begin{lemma}[Spectral criterion for Lorentzian matrices]\label{lem:spectral}
+Let $Q \in \mathbb{R}^{\beta \times \beta}$ be symmetric, and suppose there exists a vector $y \in \mathbb{R}^\beta$ with $y^{\mathsf{T}} Q y > 0$ such that $u^{\mathsf{T}} Q u \le 0$ for every $u \in \mathbb{R}^\beta$ satisfying $u^{\mathsf{T}} Q y = 0$. (Equivalently, $Q$ has at most one strictly positive eigenvalue counted with multiplicity.) Then:
+
+\begin{enumerate}
+\item For all $u \in \mathbb{R}^\beta$, $u^{\mathsf{T}} Q u \le (u^{\mathsf{T}} Q y)^2 / (y^{\mathsf{T}} Q y)$.
+\item For all $u, w \in \mathbb{R}^\beta$ with $w^{\mathsf{T}} Q w \ge 0$, one has $(u^{\mathsf{T}} Q u)(w^{\mathsf{T}} Q w) \le (u^{\mathsf{T}} Q w)^2$; in particular, if $Q$ has nonnegative entries, this holds for all $u, w \in \mathbb{R}_{\ge 0}^\beta$.
+
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), set $t = (u^{\mathsf{T}} Q y) / (y^{\mathsf{T}} Q y)$; then $(u - t y)^{\mathsf{T}} Q y = 0$, so $0 \ge (u - t y)^{\mathsf{T}} Q (u - t y) = u^{\mathsf{T}} Q u - (u^{\mathsf{T}} Q y)^2 / (y^{\mathsf{T}} Q y)$. Moreover, if $Q$ has eigenvalues $\lambda_1, \ldots, \lambda_m$ with orthonormal eigenbasis $e_1, \ldots, e_m$ and two indices $k_1 \ne k_2$ satisfied $\lambda_{k_1}, \lambda_{k_2} > 0$, a nontrivial linear combination $u = c_1 e_{k_1} + c_2 e_{k_2}$ orthogonal to $Q y$ would give $u^{\mathsf{T}} Q u = c_1^2 \lambda_{k_1} + c_2^2 \lambda_{k_2} > 0$; conversely, if at most one eigenvalue is positive, say $\lambda_{k_0} > 0$, then for any $w$ with $w^{\mathsf{T}} Q w > 0$ and any $u$ with $u^{\mathsf{T}} Q w = 0$, eliminating the $k_0$-coordinate gives $u^{\mathsf{T}} Q u \le 0$, hence $(u^{\mathsf{T}} Q u)(w^{\mathsf{T}} Q w) \le (u^{\mathsf{T}} Q w)^2$. If $w^{\mathsf{T}} Q w = 0$ and $u^{\mathsf{T}} Q w \ne 0$, the inequality is trivial; if $w^{\mathsf{T}} Q w = 0$ and $u^{\mathsf{T}} Q w = 0$, then either $u^{\mathsf{T}} Q u \le 0$ (trivial), or $u^{\mathsf{T}} Q u > 0$, in which case applying the previous step to $(w, u)$ gives $0 \le 0$ already. Finally, if $Q$ has nonnegative entries and $u, w \ge 0$, then $w^{\mathsf{T}} Q w \ge 0$.
+\end{proof}
+
+For a finite matroid $N$ on $\alpha$, a list of direction vectors $v_1, \ldots, v_k \in \mathbb{R}^\alpha$, and a weight vector $y \in \mathbb{R}^\alpha$, define the directional weight $W(v_1, \ldots, v_k; y; S)$ of a finite set $S \subseteq \alpha$ recursively by $W(\emptyset; y; S) = \prod_{a \in S} y_a$ and
+
+\begin{equation}\label{eq:9}
+W(v_1, \ldots, v_k; y; S) = \sum_{a \in S} (v_1)_a\,W(v_2, \ldots, v_k; y; S \setminus \{a\}),
+\end{equation}
+
+and define the directional Hessian matrix $H_N(v_1, \ldots, v_k; y) \in \mathbb{R}^{\alpha \times \alpha}$ by setting the $(j, j)$-entry to $0$ and, for $j \ne k'$,
+
+\begin{equation}\label{eq:10}
+H_N(v_1, \ldots, v_k; y)_{j, k'} = \sum_{\substack{B \in \mathcal{B}(N) \\ j, k' \in B}} W\bigl(v_1, \ldots, v_k; y; B \setminus \{j, k'\}\bigr).
+\end{equation}
+
+Thus $H_N(v_1, \ldots, v_k; y)$ is symmetric, nonnegative whenever $v_1, \ldots, v_k, y \ge 0$, and equals the Hessian of $(D_{v_1} \ldots D_{v_k} f_N)(y)$ where $f_N(y) = \sum_{B \in \mathcal{B}(N)} \prod_{a \in B} y_a$. For every $S$ with $|S| \ge k$, homogeneity gives Euler's identity $\sum_{a \in S} y_a\,W(v_1, \ldots, v_k; y; S \setminus \{a\}) = (|S| - k)\,W(v_1, \ldots, v_k; y; S)$.
+
+\begin{proposition}[Lorentzian signature of matroid directional Hessians; compare {\cite{Anari2024,BrandenHuh2020}}]\label{prop:hessian}
+Let $N$ be a finite matroid of rank $d \ge 2$ on $\alpha$, let $v_1, \ldots, v_k \in \mathbb{R}_{> 0}^\alpha$ satisfy $k + 2 \le d$, and let $y \in \mathbb{R}_{> 0}^\alpha$. Then $Q = H_N(v_1, \ldots, v_k; y)$ satisfies $(u^{\mathsf{T}} Q u)(w^{\mathsf{T}} Q w) \le (u^{\mathsf{T}} Q w)^2$ for all $u, w \in \mathbb{R}^\alpha$ with $w^{\mathsf{T}} Q w \ge 0$.
+
+\end{proposition}
+\begin{proof}
+We induct on $d \ge 2$. When $d = 2$, we have $k = 0$ and $Q_{a, b} = 1$ if $\{a, b\} \in \mathcal{B}(N)$ and $0$ otherwise. Restricting to the set $L$ of non-loops of $N$, basis exchange shows that parallel relation ($a \sim b$ if $\{a, b\} \notin \mathcal{B}(N)$) is an equivalence relation on $L$ with at least two classes $C_1, \ldots, C_p$ ($p \ge 2$), and $Q_{a, b} = 1$ if and only if $a$ and $b$ belong to distinct classes. Hence for every $u \in \mathbb{R}^\alpha$, setting $s_t = \sum_{a \in C_t} u_a$, one has
+
+\begin{equation}\label{eq:11}
+u^{\mathsf{T}} Q u = \Bigl(\sum_{t = 1}^p s_t\Bigr)^2 - \sum_{t = 1}^p s_t^2.
+\end{equation}
+
+If $u^{\mathsf{T}} Q \mathbf{1}_L = 0$ with $w_t = |C_t| > 0$, setting $S = \sum_{t=1}^p s_t$ gives $\sum_t (|L| - w_t) s_t = 0$, so $|L| S = \sum_t w_t s_t$; the Cauchy--Schwarz estimate $\sum_t w_t s_t \le (\sum_t w_t^2)^{1/2} (\sum_t s_t^2)^{1/2}$ and noting $\sum_t w_t^2 < (\sum_t w_t)^2 = |L|^2$ (as $p \ge 2$) yields $S^2 \le \sum_t s_t^2$, so $u^{\mathsf{T}} Q u \le 0$. Lemma~\ref{lem:spectral} concludes the base case.
+
+Now assume $d \ge 3$ and the statement holds for $d - 1$. Observe first that if $k + 2 = d$, writing $v_1, \ldots, v_k = (w_1, \ldots, w_{d-3}, v_k)$ gives $H_N(v_1, \ldots, v_k; y) = H_N(w_1, \ldots, w_{d-3}; v_k)$ (independent of $y$ since $|B \setminus \{j, k'\}| = d - 2$). It therefore suffices to treat $Q = H_N(w_1, \ldots, w_\ell; y)$ with $\ell + 3 \le d$ and $w_1, \ldots, w_\ell, y > 0$. Let $L = \{a \in \alpha : \{a\} \in \mathcal{I}(N)\}$ be the non-loops of $N$; rows and columns outside $L$ vanish, and $(Q y)_i > 0$ for every $i \in L$ because $d \ge 3$ and $i$ extends to a basis.
+
+For each $i \in L$, the contraction $N_i = N / \{i\}$ has rank $d - 1 \ge 2$, and its Hessian $Q^{(i)} = H_{N_i}(w_1, \ldots, w_\ell; y)$ has entries $Q^{(i)}_{j, k'} = \sum_{B \ni i, j, k'} W(w_1, \ldots, w_\ell; y; B \setminus \{i, j, k'\})$ for distinct $j, k' \ne i$. By Euler's identity with $m = d - 2 - \ell \ge 1$, one has $(Q^{(i)} y)_j = m\,Q_{i, j}$ and $y^{\mathsf{T}} Q^{(i)} y = m\,(Q y)_i > 0$. Applying the induction hypothesis and Lemma~\ref{lem:spectral}(1) to $Q^{(i)}$ gives, for every $u \in \mathbb{R}^\alpha$,
+
+\begin{equation}\label{eq:12}
+u^{\mathsf{T}} Q^{(i)} u \le \frac{(u^{\mathsf{T}} Q^{(i)} y)^2}{y^{\mathsf{T}} Q^{(i)} y} = \frac{m\,(Q u)_i^2}{(Q y)_i}.
+\end{equation}
+
+Multiplying \eqref{eq:12} by $y_i > 0$, summing over $i \in L$, and applying Euler's identity again on the left-hand side ($\sum_{i \in L} y_i\,u^{\mathsf{T}} Q^{(i)} u = m\,u^{\mathsf{T}} Q u$) and cancelling $m > 0$ yields the fundamental matrix inequality
+
+\begin{equation}\label{eq:13}
+u^{\mathsf{T}} Q u \le \sum_{i \in L} \frac{y_i\,(Q u)_i^2}{(Q y)_i} \qquad \text{for all } u \in \mathbb{R}^\alpha.
+\end{equation}
+
+Introduce the positive diagonal matrix $D = \mathrm{diag}(y_i / (Q y)_i)_{i \in L}$ and the symmetric operator $M = D^{1/2} Q_L D^{1/2}$ on $\mathbb{R}^L$, where $Q_L$ is the restriction of $Q$ to $L$. Under the substitution $z = D^{-1/2} u_L$, \eqref{eq:13} becomes $z^{\mathsf{T}} M z \le z^{\mathsf{T}} M^2 z$, so every eigenvalue $\mu$ of $M$ satisfies $\mu \le \mu^2$, hence either $\mu \le 0$ or $\mu \ge 1$. Moreover, $M$ has nonnegative entries and $z_0 = D^{-1/2} y_L > 0$ satisfies $M z_0 = z_0$, while for every $z$,
+
+\begin{equation}\label{eq:14}
+z^{\mathsf{T}} (I - M) z = \frac{1}{2} \sum_{i, j \in L} M_{i, j}\,(z_0)_i (z_0)_j \left(\frac{z_i}{(z_0)_i} - \frac{z_j}{(z_0)_j}\right)^2 \ge 0,
+\end{equation}
+
+so every eigenvalue of $M$ satisfies $\mu \le 1$, and $M z = z$ if and only if $z_i / (z_0)_i = z_j / (z_0)_j$ whenever $Q_{i, j} > 0$. We claim the graph on $L$ with edges $\{i, j\}$ where $Q_{i, j} > 0$ is connected (provided $L \ne \emptyset$): indeed, $Q_{i, j} > 0$ if and only if $\{i, j\} \in \mathcal{I}(N)$; fixing a basis $B_0$ of $N$ (with $|B_0| = d \ge 3$), all vertices of $B_0$ are pairwise adjacent, and any $a \in L \setminus B_0$ extends to a basis $B_1$ and therefore exchanges into some $b \in B_0$ with $\{a, b\} \in \mathcal{I}(N)$. Hence the $1$-eigenspace of $M$ is one-dimensional (spanned by $z_0$), and every other eigenvalue of $M$ obeys $\mu \le 0$. By congruence $Q_L = D^{-1/2} M D^{-1/2}$, whenever $u^{\mathsf{T}} Q y = 0$ the vector $z = D^{-1/2} u_L$ is orthogonal to $M z_0 = z_0$, hence satisfies $u^{\mathsf{T}} Q u = z^{\mathsf{T}} M z \le 0$. Lemma~\ref{lem:spectral} finishes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lorentzian}]
+Let $M$ have rank $r \ge 2$ on $E$ with $|E| = 2r$, and let $x \ne y$ in $E$. Form the direct sum $N = M \oplus M$ on $E \times \{0, 1\}$, with bases $(B_1 \times \{0\}) \cup (B_2 \times \{1\})$ for $(B_1, B_2) \in \mathcal{B}(M)^2$, so $r(N) = 2r$. Enumerate $R = E \setminus \{x, y\}$ as $e_1, \ldots, e_{2r-2}$, and for each $e \in E$ define $v_e \in \mathbb{R}^{E \times \{0, 1\}}$ by $(v_e)_{(a, \varepsilon)} = 1$ if $a = e$ and $0$ otherwise. For every $t > 0$, the perturbed directions $v_{e_s}(t) = v_{e_s} + t\,\mathbf{1}$ have strictly positive entries and length $2r - 2 = r(N) - 2$, so applying Proposition~\ref{prop:hessian} to $H(t) = H_N(v_{e_1}(t), \ldots, v_{e_{2r-2}}(t); \mathbf{1})$ on the nonnegative vectors $v_x, v_y$ gives
+
+\begin{equation}\label{eq:15}
+\bigl(v_x^{\mathsf{T}} H(t) v_x\bigr)\bigl(v_y^{\mathsf{T}} H(t) v_y\bigr) \le \bigl(v_x^{\mathsf{T}} H(t) v_y\bigr)^2.
+\end{equation}
+
+Each entry of $H(t)$ is a polynomial (hence continuous) function of $t$; passing to the limit along $t = 1 / (n + 1) \to 0$ preserves \eqref{eq:15} at $t = 0$. By induction on $m$, for distinct $e_1, \ldots, e_m \in E$ and any subset $S \subseteq E \times \{0, 1\}$ of size $m$, $W(v_{e_1}, \ldots, v_{e_m}; \mathbf{1}; S)$ equals $1$ if $|S \cap (\{e_s\} \times \{0, 1\})| = 1$ for every $1 \le s \le m$, and $0$ otherwise. Consequently, for distinct $p, q \in \{x, y\} \times \{0, 1\}$, the entry $H(0)_{p, q}$ counts ordered basis pairs $(B_1, B_2) \in \mathcal{B}(M)^2$ whose direct-sum basis contains $p$ and $q$ and contains each $e \in R$ in \emph{exactly one} of $B_1, B_2$.
+
+\begin{itemize}
+\item \emph{Diagonal terms:} $v_x^{\mathsf{T}} H(0) v_x = H(0)_{(x, 0), (x, 1)} + H(0)_{(x, 1), (x, 0)} = 2\,H(0)_{(x, 0), (x, 1)}$. A pair $(B_1, B_2)$ contributes to $H(0)_{(x, 0), (x, 1)}$ if and only if $x \in B_1$, $x \in B_2$, and $B_1 \cap R, B_2 \cap R$ partition $R$; since $|B_1| + |B_2| = 2r = |R| + 2$, this forces $y \notin B_1 \cup B_2$, $B_1 = A \cup \{x\}$, and $B_2 = (R \setminus A) \cup \{x\}$ for a unique $A \subseteq R$, yielding $2\,d_M(x, y)$ ordered pairs and hence $v_x^{\mathsf{T}} H(0) v_x = 4\,d_M(x, y)$. By symmetry, $v_y^{\mathsf{T}} H(0) v_y = 4\,d_M(y, x)$.
+\item \emph{Off-diagonal term:} $v_x^{\mathsf{T}} H(0) v_y = \sum_{\varepsilon_1, \varepsilon_2 \in \{0, 1\}} H(0)_{(x, \varepsilon_1), (y, \varepsilon_2)}$. For each $(\varepsilon_1, \varepsilon_2)$, a contributing pair $(B_1, B_2)$ covers $R$ disjointly and also places $x \in B_{\varepsilon_1 + 1}$ and $y \in B_{\varepsilon_2 + 1}$, so $B_1 \cup B_2 = E$; since $|B_1| + |B_2| = 2r = |E|$, we have $B_2 = E \setminus B_1$, so $B_1 \in \mathcal{BC}(M)$ with the membership of $x$ and $y$ in $B_1$ prescribed by $(\varepsilon_1, \varepsilon_2)$. Summing over the four choices of $(\varepsilon_1, \varepsilon_2)$ gives $v_x^{\mathsf{T}} H(0) v_y = |\mathcal{BC}(M)| = 2\,\Delta(M)$.
+
+\end{itemize}
+Substituting into \eqref{eq:15} at $t = 0$ yields $16\,d_M(x, y)\,d_M(y, x) \le 4\,\Delta(M)^2$, hence \eqref{eq:4}.
+
+For $\Delta(M) \ge 2^{r-1}$, induct strongly on $r = r(M) \ge 1$. For $r = 1$, $\Delta(M) \ge 1 = 2^0$. For $r \ge 2$, $|E| = 2r$. If some nonempty proper $S \subsetneq E$ satisfies $|S| = 2\,r_M(S)$, then $1 \le r_M(S) < r$ and Lemma~\ref{lem:reductions}(2) gives $\Delta(M) = 2\,\Delta(M|_S)\,\Delta(M / S) \ge 2 \cdot 2^{r_M(S) - 1} \cdot 2^{r - r_M(S) - 1} = 2^{r-1}$. Otherwise $|S| < 2\,r_M(S)$ for all nonempty proper $S \subsetneq E$, which forces $M$ to be simple and cosimple; picking any $x \ne y$ in $E$, Lemma~\ref{lem:edmonds}(2) and induction give $d_M(x, y), d_M(y, x) \ge 2^{r-2}$, so $\Delta(M)^2 \ge 4 \cdot 2^{r-2} \cdot 2^{r-2} = (2^{r-1})^2$ by \eqref{eq:4}, hence $\Delta(M) \ge 2^{r-1}$.
+\end{proof}
+
+\section{Graphic Matroids, Hub-Path Forests, Wheels, and Whirls}
+
+Given finite sets $V$ and $E$ and an endpoint map $\mathrm{ends} : E \to V \times V$, call $B \subseteq E$ \emph{spanning-connected} if any two vertices of $V$ are joined by a walk of edges in $B$. Whenever $E$ is spanning-connected, standard component counting shows every spanning-connected subset has size at least $|V| - 1$, contains a spanning tree of size $|V| - 1$, and the family of spanning trees of size $|V| - 1$ forms the bases of the graphic matroid $M(G)$ of rank $|V| - 1$.
+
+Call a multigraph on $V = \{*\} \cup \{0, 1, \ldots, d - 1\}$ ($d \ge 1$) with $|E| = 2d$ a \emph{hub-path forest} if it is spanning-connected and every edge either is a \emph{spoke} joining the hub $*$ to some $i \in \{0, \ldots, d - 1\}$, or is a \emph{path edge} joining $i$ to $i + 1$ for some $0 \le i < d - 1$.
+
+\begin{lemma}[Base-cobase count of hub-path forests]\label{lem:hubpath}
+If $G$ is a hub-path forest on $\{*\} \cup \{0, \ldots, d - 1\}$ ($d \ge 1$) with $2d$ edges, then $\Delta(M(G)) \in \{0, 2^{d-1}\}$.
+
+\end{lemma}
+\begin{proof}
+Induct on $d \ge 1$; we may assume $\Delta(M(G)) > 0$, since otherwise the claim is immediate. Suppose first that for each $0 \le i < d - 1$, at most one edge joins $i$ to $i + 1$. Then there are at most $d - 1$ path edges and hence at least $2d - (d - 1) = d + 1$ spokes, so by the pigeonhole principle some vertex $i_0$ is incident to two distinct parallel spokes $x, y$. (If instead two distinct edges $x, y$ join the same consecutive pair $\{i, i + 1\}$, then $\{x, y\}$ is already a $2$-circuit and contracting $x$ while deleting $y$ merges $i + 1$ into $i$, yielding the same factor of $2$ by Lemma~\ref{lem:reductions}(1) and reducing directly to parameter $d - 1$.) For $d = 1$, $E = \{x, y\}$ and $\Delta(M(G)) = 1 = 2^0$. For $d \ge 2$, $\{x, y\}$ is a $2$-circuit, so Lemma~\ref{lem:reductions}(1) gives $\Delta(M(G)) = 2\,\Delta((M(G) / x) \setminus y)$. Merging $i_0$ into $*$ (and relabeling $j > i_0$ to $j - 1$) identifies $(M(G) / x) \setminus y$ with the graphic matroid of a multigraph $G'$ on $\{*\} \cup \{0, \ldots, d - 2\}$ having $2(d - 1)$ edges: spokes at $i_0$ become loops at $*$ (if any such loop exists, $\Delta((M(G) / x) \setminus y) = 0$), path edges incident to $i_0$ become spokes (at $i_0 - 1$ and $i_0$ respectively), and all remaining path edges remain simple path edges joining consecutive indices. Thus, when $G'$ is loopless, it is again a simple-path hub-path forest of parameter $d - 1$, so induction gives $\Delta((M(G) / x) \setminus y) \in \{0, 2^{d-2}\}$ and hence $\Delta(M(G)) \in \{0, 2^{d-1}\}$.
+\end{proof}
+
+For a finite matroid $M$ on $E$ and a \emph{circuit-hyperplane} $H \subseteq E$ (meaning $H$ is a circuit of $M$ of size $r(M)$ whose rank equals $r(M) - 1$ and which is closed, that is, $r_M(H \cup \{y\}) = r(M)$ for every $y \notin H$), the family $\mathcal{B}(M) \cup \{H\}$ satisfies the basis exchange axiom and defines the relaxation $M' = \mathrm{relax}(M, H)$ of rank $r(M)$. Moreover, for $|E| > 0$, one has $\Delta(M') = \Delta(M) + 1$ if $E \setminus H \in \mathcal{B}(M)$ (since $H \notin \mathcal{B}(M)$ adds the single complementary basis pair $\{H, E \setminus H\}$), and $\Delta(M') = \Delta(M)$ otherwise.
+
+For $r \ge 3$, we model $W_r$ on ground set $E_r = \{\mathrm{rim}, \mathrm{spoke}\} \times \mathbb{Z}_r$ (with rim edges $e_i = (\mathrm{rim}, i)$ joining $i$ to $i + 1 \bmod r$ and spoke edges $f_i = (\mathrm{spoke}, i)$ joining the hub $*$ to $i$). The rim $R_r = \{e_i : i \in \mathbb{Z}_r\}$ is a circuit-hyperplane of $W_r$ of size $r$ whose complement is the spoke basis $S_r = \{f_i : i \in \mathbb{Z}_r\} \in \mathcal{B}(W_r)$, and $\mathcal{W}_r = \mathrm{relax}(W_r, R_r)$.
+
+\begin{proposition}[Structural properties and base-cobase counts of $W_r$ and $\mathcal{W}_r$]\label{prop:wheel-whirl}
+Let $r \ge 3$.
+
+\begin{enumerate}
+\item \textup{(Self-duality and dihedral symmetry.)} Both $W_r$ and $\mathcal{W}_r$ are self-dual via the planar duality bijection $\varphi(e_i) = f_{i+1}$, $\varphi(f_i) = e_i$, and both admit the full dihedral automorphism group of order $2r$ generated by cyclic rotation $(e_i, f_i) \mapsto (e_{i+k}, f_{i+k})$ and reflection $(e_i, f_i) \mapsto (e_{r-1-i}, f_{-i})$.
+\item \textup{(Simplicity, triangles, and triads.)} Both $W_r$ and $\mathcal{W}_r$ are simple and cosimple. For each $i \in \mathbb{Z}_r$, $T_i = \{f_i, e_i, f_{i+1}\}$ is a $3$-circuit and $K_i = \{e_{i-1}, f_i, e_i\}$ is a $3$-cocircuit. The $3$-circuits of $\mathcal{W}_r$ are precisely $\{T_i : i \in \mathbb{Z}_r\}$; the $3$-circuits of $W_r$ are $\{T_i : i \in \mathbb{Z}_r\}$ together with $R_3$ when $r = 3$. Dually, the $3$-cocircuits of $\mathcal{W}_r$ are precisely $\{K_i : i \in \mathbb{Z}_r\}$, and those of $W_r$ are $\{K_i : i \in \mathbb{Z}_r\}$ together with $S_3$ when $r = 3$.
+\item \textup{(Exact base-cobase counts.)} $\Delta(W_r) = 2^r - 2$ and $\Delta(\mathcal{W}_r) = 2^r - 1$.
+
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) If $B \in \mathcal{B}(W_r)$, let $B' = \varphi(E_r \setminus B)$, so $|B'| = r$, $f_{i+1} \in B' \iff e_i \notin B$, and $e_i \in B' \iff f_i \notin B$. Some rim edge $e_{i_0 - 1}$ is absent from $B$ (as $R_r$ contains a cycle), so $f_{i_0} \in B'$. If some rim vertex were unreachable from $*$ in $B'$, take a maximal contiguous unreachable arc $u_1, \ldots, u_m$ along the cycle; then $e_{u_0} \notin B'$ (so $f_{u_0} \in B$), $e_{u_m} \notin B'$ (so $f_{u_m} \in B$ with $u_m \ne u_0$), and $f_{u_1}, \ldots, f_{u_m} \notin B'$ (so $e_{u_0}, e_{u_1}, \ldots, e_{u_{m-1}} \in B$), producing an alternate path from $*$ to $u_m$ in $B \setminus \{f_{u_m}\}$ and contradicting $|B \setminus \{f_{u_m}\}| = r - 1$. Hence $B' \in \mathcal{B}(W_r)$; since $\varphi^{2r} = \mathrm{id}$ and $\varphi^2$ is rotation by $1$, the converse follows and $W_r^* \cong W_r$. Moreover $\varphi(E_r \setminus R_r) = \varphi(S_r) = R_r$, giving $\mathcal{W}_r^* \cong \mathcal{W}_r$. Rotation and reflection act on vertices and preserve $R_r$, hence are automorphisms of both $W_r$ and $\mathcal{W}_r$.
+
+(2) Any two distinct edges of $W_r$ extend to a spanning tree (two spokes extend via $r - 2$ rim edges; two rim edges extend via $r - 3$ further rim edges and one spoke; a spoke $f_i$ and a rim edge $e_j$ extend via $R_r \setminus \{e_k\}$ for $k \ne j$), so $W_r$ is simple. Since $\mathcal{I}(W_r) \subseteq \mathcal{I}(\mathcal{W}_r)$, $\mathcal{W}_r$ is simple, and (1) gives cosimplicity of both. If $C$ is a $3$-element dependent set of $W_r$, it cannot consist of $3$ spokes (which extend to $S_r$), cannot consist of $2$ rim edges and $1$ spoke (which extend by adding $r - 3$ rim edges avoiding a chosen gap), cannot consist of $3$ rim edges unless $r = 3$ and $C = R_3$, and if $C = \{f_i, f_j, e_k\}$ with $i \ne j$ then $C$ is dependent precisely when $\{i, j\} = \{k, k + 1\}$, that is, $C = T_k$ (otherwise deleting one rim edge from each of the two complementary arcs between $i$ and $j$, keeping $e_k$, extends $C$ to a spanning tree). Relaxing $R_r$ removes $R_3$ when $r = 3$ and leaves all other $3$-circuits unchanged. Applying $\varphi$ yields the $3$-cocircuit characterization.
+
+(3) Induct on $r \ge 3$ for $\Delta(W_r) = 2^r - 2$. Apply Lemma~\ref{lem:reductions}(3) to $T_0 = \{f_0, e_0, f_1\}$:
+
+\begin{equation}\label{eq:16}
+\Delta(W_r) = \Delta((W_r / f_0) \setminus e_0) + \Delta((W_r / e_0) \setminus f_1) + \Delta((W_r / f_1) \setminus f_0).
+\end{equation}
+
+In $(W_r / f_0) \setminus e_0$, contracting $f_0$ merges vertex $0$ into $*$ and deleting $e_0$ removes the resulting spoke, leaving a simple-path hub-path forest on $\{*\} \cup \{1, \ldots, r - 1\}$ with $2(r - 1)$ edges (spokes $f_1, \ldots, f_{r-1}$ together with $e_{r-1}$ at $r - 1$, and simple path edges $e_1, \ldots, e_{r-2}$); it admits a complementary basis pair (for instance, $\{f_1, \ldots, f_{r-1}\}$ and $\{e_1, \ldots, e_{r-1}\}$), so Lemma~\ref{lem:hubpath} gives $\Delta((W_r / f_0) \setminus e_0) = 2^{r-2}$. Similarly, $(W_r / f_1) \setminus f_0$ merges vertex $1$ into $*$ and yields a simple-path hub-path forest on $\{*\} \cup \{2, \ldots, r - 1, 0\}$ (with spokes $e_0$ at $0$, $e_1$ at $2$, and $f_2, \ldots, f_{r-1}$, and simple path edges $e_2, \ldots, e_{r-1}$), also admitting a complementary basis pair ($\{e_0, f_2, \ldots, f_{r-1}\}$ and $\{e_1, e_2, \ldots, e_{r-1}\}$), so $\Delta((W_r / f_1) \setminus f_0) = 2^{r-2}$. Finally, contracting $e_0$ and deleting $f_1$ gives $(W_r / e_0) \setminus f_1$: for $r = 3$, this is a connected loopless $4$-edge graph on $3$ vertices with two parallel rim edges $e_1, e_2$ and two spokes $f_0, f_2$, which has $\Delta = 2$, yielding $\Delta(W_3) = 2 + 2 + 2 = 6 = 2^3 - 2$; for $r \ge 4$, $(W_r / e_0) \setminus f_1 \cong W_{r-1}$, so induction yields $\Delta(W_r) = 2^{r-2} + (2^{r-1} - 2) + 2^{r-2} = 2^r - 2$. Since $E_r \setminus R_r = S_r \in \mathcal{B}(W_r)$, relaxation immediately gives $\Delta(\mathcal{W}_r) = \Delta(W_r) + 1 = 2^r - 1$.
+\end{proof}
+
+\section{Matroids of Girth and Cogirth at Least Four}
+
+We now prove that no matroid of rank $r \ge 4$ on $2r$ elements of girth at least $4$ and cogirth at least $4$ can lie below $2^r$, assuming the inductive sub-$2^{r-1}$ rigidity of its contraction-deletion minors.
+
+\begin{lemma}[Sharp self-dual exchange lower bounds in ranks $4$ and $5$]\label{lem:r45}
+Let $r \in \{4, 5\}$ and let $M$ be a finite matroid of rank $r$ on $2r$ elements having girth at least $4$ and cogirth at least $4$. Suppose $\Delta((M / x) \setminus y) \ge 2^{r-1} - 2$ for all distinct $x, y \in E$. Then $\Delta(M) \ge 19$ if $r = 4$ and $\Delta(M) \ge 36$ if $r = 5$; in both cases, $\Delta(M) \ge 2^r$.
+
+\end{lemma}
+\begin{proof}
+Fix any element $y \in E$, and let $\mathcal{P}_y = \{B_2 \in \mathcal{BC}(M) : y \in B_2\}$, so $|\mathcal{P}_y| = \Delta(M)$. For each $B_2 \in \mathcal{P}_y$ with complementary basis $B_1 = E \setminus B_2$, define the two subsets of $B_1$
+
+\begin{equation}\label{eq:17}
+U_M(B_2) = \{x \in B_1 : (B_1 \setminus \{x\}) \cup \{y\} \in \mathcal{B}(M)\}, \qquad V_M(B_2) = \{x \in B_1 : (B_2 \setminus \{y\}) \cup \{x\} \in \mathcal{B}(M)\}.
+\end{equation}
+
+We first prove, for any rank-$r$ matroid $N$ on $E$ of girth and cogirth at least $4$ satisfying $\Delta((N / x) \setminus y) \ge 2^{r-1} - 2$ for all $x \ne y$, the one-sided inequality
+
+\begin{equation*}
+\begin{aligned}
+(7 - r)(2r - 1)(2^r - 4) &\le \sum_{B_2 \in \mathcal{P}_y(N)} \Bigl((7 - r)\bigl(2\,|V_N(B_2)| - |U_N(B_2) \cap V_N(B_2)|\bigr) \\
+&\qquad + (r - 3)\bigl(|V_N(B_2)| - |U_N(B_2) \cap V_N(B_2)|\bigr)\Bigr).
+\end{aligned}
+\end{equation*}
+
+Writing $R_x = E \setminus \{x, y\}$, let $\mathcal{Q}$ be the set of pairs $(x, A)$ with $x \in E \setminus \{y\}$, $A \subseteq R_x$, and both $A \cup \{x\}$ and $(R_x \setminus A) \cup \{x\}$ in $\mathcal{B}(N)$. Since each fiber over $x$ has size $2\,\Delta((N / x) \setminus y) \ge 2^r - 4$, we have $|\mathcal{Q}| \ge (2r - 1)(2^r - 4)$. Partition $\mathcal{Q}$ into $\mathcal{Q}_L = \{(x, A) \in \mathcal{Q} : (R_x \setminus A) \cup \{y\} \in \mathcal{B}(N)\}$, $\mathcal{Q}_{R^\circ} = \{(x, A) \in \mathcal{Q} : A \cup \{y\} \in \mathcal{B}(N) \text{ and } (R_x \setminus A) \cup \{y\} \notin \mathcal{B}(N)\}$, and $\mathcal{T}_0 = \{(x, A) \in \mathcal{Q} : A \cup \{y\} \notin \mathcal{B}(N) \text{ and } (R_x \setminus A) \cup \{y\} \notin \mathcal{B}(N)\}$. The map $(x, A) \mapsto ((R_x \setminus A) \cup \{y\}, x)$ is a bijection from $\mathcal{Q}_L$ onto $\{(B_2, x) : B_2 \in \mathcal{P}_y(N),\ x \in V_N(B_2)\}$, so $|\mathcal{Q}_L| = \sum_{B_2} |V_N(B_2)|$. Composing with $(x, A) \mapsto (x, R_x \setminus A)$ embeds $\mathcal{Q}_{R^\circ}$ bijectively onto $\{(B_2, x) : B_2 \in \mathcal{P}_y(N),\ x \in V_N(B_2) \setminus U_N(B_2)\}$, so $|\mathcal{Q}_{R^\circ}| = \sum_{B_2} (|V_N(B_2)| - |U_N(B_2) \cap V_N(B_2)|)$.
+
+To bound $|\mathcal{T}_0|$, count triples $((x, A), z)$ with $(x, A) \in \mathcal{T}_0$, $z \in R_x \setminus A$, $((R_x \setminus A) \setminus \{z\}) \cup \{x, y\} \in \mathcal{B}(N)$, and $A \cup \{z\} \in \mathcal{B}(N)$. For a fixed $(x, A) \in \mathcal{T}_0$, put $D = R_x \setminus A$ (so $|D| = r - 1$). The fundamental circuit $C_1 \subseteq (D \cup \{x\}) \cup \{y\}$ has size at least $4$, contains $y$, and avoids $x$ (since $D \cup \{y\} \notin \mathcal{B}(N)$), so $|C_1 \setminus \{y\}| \ge 3$ in $D$. The fundamental cocircuit $K_1 \subseteq (E \setminus (A \cup \{x\})) \cup \{x\} = D \cup \{x, y\}$ has size at least $4$, contains $x$, and avoids $y$ (since $A \cup \{y\} \notin \mathcal{B}(N)$), so $|K_1 \setminus \{x\}| \ge 3$ in $D$. Therefore $|(C_1 \setminus \{y\}) \cap (K_1 \setminus \{x\})| \ge 3 + 3 - (r - 1) = 7 - r$, giving at least $(7 - r)\,|\mathcal{T}_0|$ valid triples. Conversely, each valid triple produces $B_2 = (D \setminus \{z\}) \cup \{x, y\} \in \mathcal{P}_y(N)$ (with $E \setminus B_2 = A \cup \{z\} \in \mathcal{B}(N)$) and $z \in V_N(B_2) \setminus U_N(B_2)$ (since $(B_2 \setminus \{y\}) \cup \{z\} = D \cup \{x\} \in \mathcal{B}(N)$ and $((A \cup \{z\}) \setminus \{z\}) \cup \{y\} = A \cup \{y\} \notin \mathcal{B}(N)$), while $x \in B_2 \setminus \{y\}$ fails to belong to the fundamental circuit $C_2 \subseteq B_2 \cup \{z\}$ (since $(B_2 \setminus \{x\}) \cup \{z\} = D \cup \{y\} \notin \mathcal{B}(N)$). Because $|C_2 \setminus \{z\}| \ge 3$ inside the $(r - 1)$-element set $B_2 \setminus \{y\}$ (as $y \in C_2$ gives at least $2$ other elements of $C_2$ in $B_2 \setminus \{y\}$, leaving at most $(r - 1) - 2 = r - 3$ choices of $x \in (B_2 \setminus \{y\}) \setminus C_2$), each pair $(B_2, z)$ with $z \in V_N(B_2) \setminus U_N(B_2)$ arises from at most $r - 3$ triples. Thus $(7 - r)\,|\mathcal{T}_0| \le (r - 3) \sum_{B_2} (|V_N(B_2)| - |U_N(B_2) \cap V_N(B_2)|)$, proving the one-sided inequality.
+
+Now apply this inequality to $N = M$ and to $N = M^*$. Under $B_2 \mapsto B_2$ (noting $\mathcal{P}_y(M^*) = \mathcal{P}_y(M)$), duality interchanges $U_M(B_2)$ and $V_M(B_2)$ (so $U_{M^*}(B_2) = V_M(B_2)$ and $V_{M^*}(B_2) = U_M(B_2)$), while $((M^* / x) \setminus y)^* \cong (M / y) \setminus x$ also has $\Delta \ge 2^{r-1} - 2$. For every $B_2 \in \mathcal{P}_y(M)$, put $c = |U_M(B_2)|$, $c^* = |V_M(B_2)|$, and $p = |U_M(B_2) \cap V_M(B_2)|$. Since $U_M(B_2), V_M(B_2) \subseteq B_1$ and $|B_1| = r$, inclusion--exclusion gives $c + c^* \le r + p$; and applying symmetric basis exchange \cite{Woodall1974} to $y \in B_2 \setminus B_1$ yields an element $x \in U_M(B_2) \cap V_M(B_2)$, so $p \ge 1$. Adding the $M$ and $M^*$ inequalities gives:
+
+\begin{itemize}
+\item For $r = 4$: $2 \cdot 3 \cdot 7 \cdot 12 = 504 \le \sum_{B_2 \in \mathcal{P}_y(M)} (7(c + c^*) - 8p) \le \sum_{B_2} (7(4 + p) - 8p) = \sum_{B_2} (28 - p) \le 27\,|\mathcal{P}_y(M)| = 27\,\Delta(M)$, whence $\Delta(M) \ge \lceil 504 / 27 \rceil = 19 > 16$.
+\item For $r = 5$: $2 \cdot 2 \cdot 9 \cdot 28 = 1008 \le \sum_{B_2 \in \mathcal{P}_y(M)} (6(c + c^*) - 8p) \le \sum_{B_2} (6(5 + p) - 8p) = \sum_{B_2} (30 - 2p) \le 28\,|\mathcal{P}_y(M)| = 28\,\Delta(M)$, whence $\Delta(M) \ge 1008 / 28 = 36 > 32$.
+\end{itemize}
+\end{proof}
+
+\begin{remark}\label{rem:r10}
+On the regular matroid $R_{10}$ of rank $5$ on $10$ elements, every inequality in the $r = 5$ derivation holds with equality: every contraction-deletion minor is isomorphic to $W_4$ with $\Delta = 14$, every $B_2 \in \mathcal{P}_y(R_{10})$ satisfies $c = c^* = 3$ and $p = 1$ so $6(c + c^*) - 8p = 28$, and $\Delta(R_{10}) = 36$ \cite[Table~1, p.~16]{RamirezAlfonsinStamate2026}.
+\end{remark}
+
+\begin{lemma}[Adjacent-spoke exclusion for $r \ge 6$]\label{lem:adj-spoke}
+Let $s \ge 5$ and let $M$ be a finite matroid of rank $s + 1$ on $2(s + 1)$ elements having girth at least $4$ and cogirth at least $4$. Suppose that for some distinct $x, y \in E$, the minor $N = (M / x) \setminus y$ is isomorphic to $W_s$ or $\mathcal{W}_s$, and let $f_0, f_1 \in E \setminus \{x, y\}$ denote two consecutive spokes of $N$ (forming the triangle $T_0 = \{f_0, e_0, f_1\}$ of $N$ with the rim edge $e_0$). Then $(M / f_0) \setminus f_1$ is isomorphic to neither $W_s$ nor $\mathcal{W}_s$.
+
+\end{lemma}
+\begin{proof}
+Since $M$ has girth at least $4$ and cogirth at least $4$, every $3$-circuit $T_i = \{f_i, e_i, f_{i+1}\}$ of $N$ lifts to the $4$-circuit $T_i \cup \{x\}$ of $M$, and every $3$-cocircuit $K_i = \{e_{i-1}, f_i, e_i\}$ of $N$ lifts to the $4$-cocircuit $K_i \cup \{y\}$ of $M$ ($i \in \mathbb{Z}_s$). Assume for contradiction that $N' = (M / f_0) \setminus f_1$ is isomorphic to $W_s$ or $\mathcal{W}_s$. Recall from Proposition~\ref{prop:wheel-whirl}(2) that in $W_s$ and $\mathcal{W}_s$ for $s \ge 5$, the only $3$-circuits are the $s$ wheel triangles and the only $3$-cocircuits are the $s$ wheel triads; in particular, every $3$-circuit intersects at least two $3$-cocircuits (each in $2$ elements), and any two distinct $3$-circuits share at most $1$ element, while no element lies in three distinct $3$-circuits or three distinct $3$-cocircuits.
+
+Look at the circuits and cocircuits of $N'$ obtained from $M$:
+
+\begin{enumerate}
+\item From the $4$-circuit $T_0 \cup \{x\} = \{f_0, e_0, f_1, x\}$ (which contains $f_1$, so it is omitted) and $T_{s-1} \cup \{x\} = \{f_{s-1}, e_{s-1}, f_0, x\}$ (which contains $f_0$ and avoids $f_1$), contracting $f_0$ in the simple matroid $N'$ shows that $C_* = \{x, e_{s-1}, f_{s-1}\}$ is a $3$-circuit of $N'$.
+\item From the $4$-cocircuit $K_1 \cup \{y\} = \{e_0, f_1, e_1, y\}$ (which contains $f_1$ and avoids $f_0$), deleting $f_1$ in the cosimple matroid $N'$ shows that $D_* = \{y, e_0, e_1\}$ is a $3$-cocircuit of $N'$.
+
+\end{enumerate}
+By the structure of $W_s$ and $\mathcal{W}_s$ ($s \ge 5$), the $3$-cocircuit $D_* = \{y, e_0, e_1\}$ is some wheel triad $\{e'_{j-1}, f'_j, e'_j\}$ of $N'$, so its unique central spoke element belongs to $\{y, e_0, e_1\}$ and is the unique member of $D_*$ contained in \emph{two} distinct $3$-circuits of $N'$ (each intersecting $D_*$ in $2$ elements), while the two rim members of $D_*$ each lie in a \emph{single} $3$-circuit of $N'$. In each of the three possible choices of the spoke element of $D_*$, the two $3$-circuits of $N'$ sharing $\{y, e_0\}$, $\{y, e_1\}$, or $\{e_0, e_1\}$ take the form $\{p, q, w\}$ and lift to $4$-circuits $\{f_0, p, q, w\}$ of $M$ (avoiding $f_1$). Testing orthogonality $|C \cap (K_i \cup \{y\})| \ne 1$ against the $s \ge 5$ cocircuits $K_2 \cup \{y\}, K_3 \cup \{y\}, \ldots, K_{s-1} \cup \{y\}$ and $K_0 \cup \{y\} = \{e_{s-1}, f_0, e_0, y\}$ forces $w$ into the tiny boundary set $\{x, e_2, f_2, e_{s-1}, f_{s-1}\}$ (using $s \ge 5$ so $K_2, K_3, K_{s-1}, K_0$ have disjoint interiors), and in every subcase either violates orthogonality with $K_0 \cup \{y\}$ or $K_2 \cup \{y\}$, produces a rank-$3$ dependency contradicting the wheel structure of $N$, or collides with $C_* = \{x, e_{s-1}, f_{s-1}\}$ and the wheel circuits $T_1 \cup \{x\}, T_2 \cup \{x\}$. Thus $N'$ cannot be isomorphic to $W_s$ or $\mathcal{W}_s$.
+\end{proof}
+
+\begin{proposition}[Girth-$4$ and cogirth-$4$ lower bound for all $r \ge 4$]\label{prop:girth4}
+Let $r \ge 4$ and let $M$ be a finite matroid of rank $r$ on $2r$ elements having girth at least $4$ and cogirth at least $4$. Suppose that for all distinct $x, y \in E$, one has $\Delta((M / x) \setminus y) \ge 2^{r-1} - 2$, and that $\Delta((M / x) \setminus y) < 2^{r-1}$ implies $(M / x) \setminus y \cong W_{r-1}$ or $(M / x) \setminus y \cong \mathcal{W}_{r-1}$. Then $\Delta(M) \ge 2^r$.
+
+\end{proposition}
+\begin{proof}
+For $r \in \{4, 5\}$ this is Lemma~\ref{lem:r45}. Assume $r \ge 6$ and put $s = r - 1 \ge 5$. Observe that for any distinct $u, v \in E$, if neither $(M / u) \setminus v$ nor $(M / v) \setminus u$ is isomorphic to $W_s$ or $\mathcal{W}_s$, then both have $\Delta \ge 2^s = 2^{r-1}$ by hypothesis, and Theorem~\ref{thm:lorentzian} yields $\Delta(M)^2 \ge 4 \cdot 2^{r-1} \cdot 2^{r-1} = (2^r)^2$, hence $\Delta(M) \ge 2^r$. If no pair $x \ne y$ yields $(M / x) \setminus y \in \{W_s, \mathcal{W}_s\}$, apply this to any $u \ne v$. Otherwise fix $x \ne y$ with $(M / x) \setminus y$ isomorphic to $W_s$ or $\mathcal{W}_s$, and let $f_0, f_1$ be consecutive spokes of $(M / x) \setminus y$. Lemma~\ref{lem:adj-spoke} implies $(M / f_0) \setminus f_1 \notin \{W_s, \mathcal{W}_s\}$. Composing the isomorphism with the reflection automorphism of $W_s$ or $\mathcal{W}_s$ (Proposition~\ref{prop:wheel-whirl}(1)) and a cyclic shift interchanges $f_0$ and $f_1$, so Lemma~\ref{lem:adj-spoke} also gives $(M / f_1) \setminus f_0 \notin \{W_s, \mathcal{W}_s\}$. Thus $\Delta(M) \ge 2^r$.
+\end{proof}
+
+\section{Four-Fan Reconstruction, Sub-$2^r$ Rigidity, and Conjecture~6.6}
+
+We begin the proof of Theorem~\ref{thm:rigidity} with the four-fan uniqueness and series-doubling lemmas that control the inductive step from $r - 1$ to $r$.
+
+\begin{lemma}[Four-fan basis uniqueness and wheel-whirl extension]\label{lem:fourfan-uniq}
+Let $M_1, M_2$ be finite matroids on the same ground set $E$, and let $a, b, c, d, v \in E$ be five distinct elements such that, in each $M_t$ ($t = 1, 2$), $b$ is not a loop, $c$ is not a coloop, $T_1 = \{a, b, c\}$ is a $3$-circuit, $K_1 = \{b, c, d\}$ is a $3$-cocircuit, and $T_2 = \{c, d, v\}$ is a $3$-circuit. If $(M_1 / b) \setminus c = (M_2 / b) \setminus c$, then $M_1 = M_2$.
+
+Consequently, let $r \ge 4$, put $s = r - 1 \ge 3$, let $M$ be a simple and cosimple matroid of rank $r$ on $2r$ elements with such elements $a, b, c, d, v$, and let $W \in \{W_s, \mathcal{W}_s\}$ and $\widetilde{W} \in \{W_r, \mathcal{W}_r\}$ be of the same type (both wheels or both whirls). If there exists an isomorphism $\varphi : W \to (M / b) \setminus c$ satisfying $\varphi(f_0) = a$, $\varphi(e_0) = d$, and $\varphi(f_1) = v$, then $M \cong \widetilde{W}$.
+
+\end{lemma}
+\begin{proof}
+Set $N = (M_1 / b) \setminus c = (M_2 / b) \setminus c$ on $E \setminus \{b, c\}$. For each $t \in \{1, 2\}$ and any $B \subseteq E$, partition according to $B \cap \{b, c\}$:
+
+\begin{enumerate}
+\item \emph{$b \in B, c \notin B$:} $B \in \mathcal{B}(M_t)$ if and only if $B \setminus \{b\} \in \mathcal{B}(N)$.
+\item \emph{$b \notin B, c \notin B$:} Since every basis meets the cocircuit $K_1 = \{b, c, d\}$, membership $B \in \mathcal{B}(M_t)$ forces $d \in B$ (so $B \cap K_1 = \{d\}$), and triad swap along $K_1$ gives $B \in \mathcal{B}(M_t) \iff (B \setminus \{d\}) \cup \{b\} \in \mathcal{B}(M_t)$, reducing to Case 1.
+\item \emph{$b \notin B, c \in B$:} If $a \in B$, then $a, c \in B$ and $b \notin B$, so triangle swap along $T_1 = \{a, b, c\}$ gives $B \in \mathcal{B}(M_t) \iff (B \setminus \{c\}) \cup \{b\} \in \mathcal{B}(M_t)$ (Case 1). If $a \notin B$ and $d \notin B$, then $B \cap K_1 = \{c\}$ and triad swap along $K_1 = \{b, c, d\}$ again gives $B \in \mathcal{B}(M_t) \iff (B \setminus \{c\}) \cup \{b\} \in \mathcal{B}(M_t)$ (Case 1). If $a \notin B$ and $d \in B$, then $v \notin B$ (since $T_2 = \{c, d, v\}$ is dependent), and triangle swap along $T_2$ gives $B \in \mathcal{B}(M_t) \iff (B \setminus \{c\}) \cup \{v\} \in \mathcal{B}(M_t)$, reducing to Case 2.
+\item \emph{$b \in B, c \in B$:} Since $T_1 = \{a, b, c\}$ is dependent, $B \in \mathcal{B}(M_t)$ forces $a \notin B$, and triangle swap along $T_1$ gives $B \in \mathcal{B}(M_t) \iff (B \setminus \{c\}) \cup \{a\} \in \mathcal{B}(M_t)$, reducing to Case 1.
+
+\end{enumerate}
+In every case $B \in \mathcal{B}(M_1) \iff B \in \mathcal{B}(M_2)$, so $M_1 = M_2$. For the extension statement, in $\widetilde{W}$ on $E_r$, take the five distinct elements $\tilde{a} = f_0$, $\tilde{b} = e_0$, $\tilde{c} = f_1$, $\tilde{d} = e_1$, and $\tilde{v} = f_2$. Then $\{\tilde{a}, \tilde{b}, \tilde{c}\} = \{f_0, e_0, f_1\} = T_0$ is a $3$-circuit, $\{\tilde{b}, \tilde{c}, \tilde{d}\} = \{e_0, f_1, e_1\} = K_1$ is a $3$-cocircuit, $\{\tilde{c}, \tilde{d}, \tilde{v}\} = \{f_1, e_1, f_2\} = T_1$ is a $3$-circuit, and $(\widetilde{W} / e_0) \setminus f_1 \cong W$ with $f_0 \mapsto \tilde{a}$, $e_0 \mapsto \tilde{d}$, and $f_1 \mapsto \tilde{v}$ (preserving the relaxed rim when $\widetilde{W} = \mathcal{W}_r$ because $e_0 \in R_r$ and $f_1 \notin R_r$). Transporting $\widetilde{W}$ to $E$ along the bijection extending $\varphi$ by $\tilde{b} \mapsto b$ and $\tilde{c} \mapsto c$ yields a matroid on $E$ sharing the same minor $(M / b) \setminus c$ and the same circuits and cocircuit $T_1, K_1, T_2$, hence equal to $M$.
+\end{proof}
+
+\begin{lemma}[Four-fan minor doubling and twisted-attachment elimination]\label{lem:fourfan-twist}
+Let $r \ge 4$, put $s = r - 1 \ge 3$, and let $M$ be a simple and cosimple matroid of rank $r$ on $2r$ elements free of nonempty proper tight sets. Suppose $a, b, c, d, u, v \in E$ satisfy $|\{a, b, c, d, v\}| = |\{a, b, c, d, u\}| = 5$ (with $u = v$ permitted) such that $T_1 = \{a, b, c\}$ and $T_2 = \{c, d, v\}$ are $3$-circuits and $K_1 = \{b, c, d\}$ and $K_0 = \{u, a, b\}$ are $3$-cocircuits of $M$.
+
+\begin{enumerate}
+\item In $(M / a) \setminus b$, the pair $\{c, d\}$ is a $2$-cocircuit, $((M / a) \setminus b / d) \setminus c \cong (((M / b) \setminus c) / a) \setminus d$, and
+\begin{equation}\label{eq:18}
+\Delta((M / a) \setminus b) = 2\,\Delta((((M / b) \setminus c) / a) \setminus d).
+\end{equation}
+\item Suppose $(M / b) \setminus c \cong W$ with $W \in \{W_s, \mathcal{W}_s\}$, $\Delta((M / a) \setminus b) \le 2^{r-2} + 1$, and (when $r \ge 5$) every simple and cosimple rank-$(r - 2)$ matroid on $2(r - 2)$ elements with $\Delta > 0$ has $\Delta \ge 2^{r-2} - 2$. Then $M \cong \widetilde{W}$, where $\widetilde{W} = W_r$ if $W = W_s$ and $\widetilde{W} = \mathcal{W}_r$ if $W = \mathcal{W}_s$.
+
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Since $K_1 = \{b, c, d\}$ is a $3$-cocircuit of $M$ containing $b$ and avoiding $a$, $\{c, d\}$ is dependent in $((M / a) \setminus b)^*$, and has no $1$-cocircuit because $\Delta((M / a) \setminus b) > 0$ (by Lemma~\ref{lem:edmonds}(2)). Thus $\{c, d\}$ is a $2$-cocircuit of $(M / a) \setminus b$, so Lemma~\ref{lem:reductions}(1) gives $\Delta((M / a) \setminus b) = 2\,\Delta(((M / a) \setminus b / d) \setminus c)$. For any $X \subseteq E \setminus \{a, b, c, d\}$, $X \in \mathcal{B}(((M / a) \setminus b / d) \setminus c) \iff X \cup \{a, d\} \in \mathcal{B}(M)$, while by triad swap along $K_1 = \{b, c, d\}$ (as $b, c \notin X \cup \{a, d\}$), $X \cup \{a, d\} \in \mathcal{B}(M) \iff X \cup \{a, b\} \in \mathcal{B}(M) \iff X \in \mathcal{B}((((M / b) \setminus c) / a) \setminus d)$, yielding \eqref{eq:18}.
+
+(2) Set $N = (M / b) \setminus c$ and fix an isomorphism $\psi : W \to N$. In $N$, $T_0' = \{a, d, v\}$ is a $3$-circuit (since $r_M(\{b, a, d, v\}) = r_M(\{b, c, a, d, v\}) \le 3$ via $T_2$ and $T_1$) and $K_0' = \{u, a, d\}$ is a $3$-cocircuit (dually via $K_0$ and $K_1$). Note that when $W = W_3$, the tetrahedral vertex-swap automorphisms of $K_4$ map the rim $3$-circuit $R_3$ onto $T_0$ and act transitively on all ordered triples of any $3$-circuit of $W_3$. Thus we may assume $\psi^{-1}(T_0') = T_i = \{f_i, e_i, f_{i+1}\}$, and after composing with cyclic rotation by $i$ that $\psi^{-1}(T_0') = T_0 = \{f_0, e_0, f_1\}$.
+
+\begin{itemize}
+\item If $\psi^{-1}(d) = e_0$, then $\{\psi^{-1}(a), \psi^{-1}(v)\} = \{f_0, f_1\}$; composing with reflection (which fixes $e_0$ and swaps $f_0 \leftrightarrow f_1$ after shifting by $1$) sends $(f_0, e_0, f_1) \mapsto (a, d, v)$, and Lemma~\ref{lem:fourfan-uniq} gives $M \cong \widetilde{W}$.
+\item If $\psi^{-1}(v) = e_0$, then $\{\psi^{-1}(a), \psi^{-1}(d)\} = \{f_0, f_1\}$ are both spokes. Since $\psi^{-1}(K_0')$ is a $3$-cocircuit of $W$ containing two spokes, Proposition~\ref{prop:wheel-whirl}(2) forces $W = W_3$ and $s = 3$, where swapping the hub vertex with rim vertex $1$ in $K_4$ fixes $f_0$ and interchanges $e_0 \leftrightarrow f_1$, giving $(f_0, e_0, f_1) \mapsto (a, d, v)$ and $M \cong W_4$.
+\item If $\psi^{-1}(a) = e_0$, then $\{\psi^{-1}(d), \psi^{-1}(v)\} = \{f_0, f_1\}$, and after reflection if necessary we have $(\psi^{-1}(a), \psi^{-1}(d), \psi^{-1}(v)) = (e_0, f_0, f_1)$. If $W = W_3$, a tetrahedral transposition of $K_4$ maps $(f_0, e_0, f_1) \mapsto (e_0, f_0, f_1)$, giving $M \cong W_4$. In all remaining cases ($W = \mathcal{W}_3$, or $s \ge 4$ with either $W_s$ or $\mathcal{W}_s$), \eqref{eq:18} yields $2\,\Delta((W / e_0) \setminus f_0) = \Delta((M / a) \setminus b) \le 2^{s-1} + 1$ with $\Delta((W / e_0) \setminus f_0) > 0$. The minor $(W / e_0) \setminus f_0$ is simple because no $3$-circuit of $W$ other than $T_0$ contains $e_0$ (for $W = \mathcal{W}_3$, $R_3$ was relaxed; for $s \ge 4$, $R_s$ has size $\ge 4$), and for $s \ge 4$ it is also cosimple because the unique $3$-cocircuit of $W$ containing $f_0$ is $K_0 = \{e_{s-1}, f_0, e_0\}$, which also contains $e_0$. When $s = 3$ and $W = \mathcal{W}_3$, $(\mathcal{W}_3 / e_0) \setminus f_0 \cong U_{2, 4}$ has $\Delta = 3$, giving $6 \le 5$, contradiction. When $s \ge 4$, the hypothesis gives $\Delta((W / e_0) \setminus f_0) \ge 2^{s-1} - 2$, so $2(2^{s-1} - 2) \le 2^{s-1} + 1$, that is, $2^{s-1} \le 5$, contradicting $2^{s-1} \ge 8$.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+Observe first the low-rank and one-sided reduction:
+
+\begin{itemize}
+\item In rank $1$ on $2$ elements with $\Delta(M) > 0$, $M \cong U_{1, 2}$ and $\Delta(M) = 1$.
+\item In rank $2$ on $4$ elements, if $M$ is either simple or cosimple, then $M$ is self-dually $U_{2, 4}$ (no $1$- or $2$-element set is dependent if $M$ is simple, so every $2$-subset is a basis; duality covers the cosimple case), giving $\Delta(M) = \frac{1}{2}\binom{4}{2} = 3 = 3 \cdot 2^0$.
+\item If every simple and cosimple rank-$t$ matroid on $2t$ elements with $\Delta > 0$ satisfies $\Delta \ge 2^t - 2$ for all $3 \le t \le s$, then every rank-$t$ matroid $N$ ($2 \le t \le s$) on $2t$ elements with $\Delta(N) > 0$ that is simple or cosimple satisfies $\Delta(N) \ge 3 \cdot 2^{t-2}$: induct on $t \ge 2$, reduce to $N$ cosimple by duality, note $2^t - 2 \ge 3 \cdot 2^{t-2}$ for $t \ge 3$ when $N$ is also simple, and if $N$ is not simple pick a $2$-circuit $\{x, y\}$ (as $N$ has no loops) and apply Lemma~\ref{lem:reductions}(1) to obtain $\Delta(N) = 2\,\Delta((N / x) \setminus y) \ge 2 \cdot 3 \cdot 2^{t-3} = 3 \cdot 2^{t-2}$ since $(N / x) \setminus y$ remains cosimple.
+
+\end{itemize}
+We now prove the rank-$r$ rigidity assertion by strong induction on $r \ge 3$.
+
+\emph{Base case $r = 3$.} Let $M$ be simple and cosimple of rank $3$ on $6$ elements. Every $2$-subset is independent and every $4$-subset is spanning, so a $3$-subset $B \subseteq E$ fails to be a basis if and only if $B$ is a $3$-circuit (which by $|E| = 6$ is a circuit-hyperplane; its complement is a $3$-cocircuit, and conversely). Any two distinct $3$-circuits $C_1, C_2$ satisfy $|C_1 \cap C_2| \le 1$: if $|C_1 \cap C_2| = 2$, circuit elimination gives $r_M(C_1 \cup C_2) = 2$ on $4$ elements, forcing $E \setminus (C_1 \cup C_2)$ to contain a $1$- or $2$-cocircuit and contradicting cosimplicity. Among the $\frac{1}{2}\binom{6}{3} = 10$ complementary pairs $\{B, E \setminus B\}$ of $3$-subsets of $E$, each pair not counted by $\Delta(M)$ contains at least one $3$-circuit. Since no element lies in three distinct $3$-circuits (if $x \in C_1 \cap C_2 \cap C_3$, the sets $C_i \setminus \{x\}$ are three pairwise disjoint $2$-subsets of the $5$-element set $E \setminus \{x\}$, impossible), double-counting incidences $(x, C)$ gives at most $\lfloor 6 \cdot 2 / 3 \rfloor = 4$ circuits of size $3$, so $\Delta(M) \ge 10 - 4 = 6 = 2^3 - 2$. Moreover:
+
+\begin{itemize}
+\item If $\Delta(M) = 6$, there are four $3$-circuits $C_0, C_1, C_2, C_3$ in distinct complementary pairs, with every element of $E$ in exactly two of them and $|C_i \cap C_j| = 1$ for all $i \ne j$ (as $4 \cdot 3 = 12 = 6 \cdot 2$ and $\binom{4}{2} = 6$), defining the six edges and four vertex stars of $K_4$ and giving $M \cong M(K_4) = W_3$.
+\item If $\Delta(M) = 7$, there are either three $3$-circuits in distinct complementary pairs, or four $3$-circuits of which two are complementary ($C_3 = E \setminus C_0$); the latter is impossible because $C_1$ would split its $3$ elements between $C_0$ and $C_3$, meeting one of them in at least $2$ elements. Thus there are exactly three $3$-circuits $C_0, C_1, C_2$ in distinct complementary pairs. Any two share at most $1$ element; if two were disjoint, $C_2$ would meet one in at least $2$ elements, so $|C_i \cap C_j| = 1$ for all $0 \le i < j \le 2$, and $C_0 \cap C_1 \cap C_2 = \emptyset$ (else $1 + 3 \cdot 2 = 7 > 6$). Labeling the three pairwise intersections as the spokes $f_0, f_1, f_2$ and the three private elements as the rim edges $e_0, e_1, e_2$ identifies the non-bases of $M$ with $\{T_0, T_1, T_2\}$, giving $M \cong \mathcal{W}_3$.
+
+\end{itemize}
+\emph{Inductive step $r \ge 4$.} Assume the result holds for all $3 \le t < r$, so the one-sided bound $\Delta(N) \ge 3 \cdot 2^{t-2}$ also holds for all $2 \le t \le r - 1$. If $\Delta(M) \ge 2^r$, there is nothing to prove. Suppose $0 < \Delta(M) < 2^r$.
+
+\emph{Step 1 (Absence of tight sets).} By Lemma~\ref{lem:edmonds}(1), $|S| \le 2\,r_M(S)$ for all $S \subseteq E$. If some nonempty proper $S \subsetneq E$ satisfied $|S| = 2\,r_M(S)$, then simplicity forces $r_M(S) \ge 2$ (as $r_M(S) = 1$ and $|S| = 2$ yields a $1$- or $2$-circuit), cosimplicity forces $r_M(S) \le r - 2$ (applying the same observation to $E \setminus S$ in $M^*$), $M|_S$ is simple, and $M / S$ is cosimple; Lemma~\ref{lem:reductions}(2) then gives $\Delta(M) = 2\,\Delta(M|_S)\,\Delta(M / S) \ge 2 \cdot (3 \cdot 2^{r_M(S) - 2}) \cdot (3 \cdot 2^{r - r_M(S) - 2}) = 9 \cdot 2^{r-3} > 2^r$, contradiction. Hence $|S| < 2\,r_M(S)$ for every nonempty proper $S \subsetneq E$, and by duality $|S| < 2\,r_{M^*}(S)$ for every nonempty proper $S \subsetneq E$ as well. By Lemma~\ref{lem:edmonds}(2), $\Delta((M / x) \setminus y) > 0$ for all $x \ne y$.
+
+\emph{Step 2 (Existence of a triangle up to duality).} By Proposition~\ref{prop:girth4} and induction, $M$ cannot have both girth at least $4$ and cogirth at least $4$. Since $\Delta(M^*) = \Delta(M)$ and both $W_r$ and $\mathcal{W}_r$ are self-dual (Proposition~\ref{prop:wheel-whirl}(1)), replacing $M$ by $M^*$ if necessary, we may assume $M$ has a $3$-circuit $T_1 = \{a, b_1, c_1\}$.
+
+\emph{Step 3 (Extraction of a four-fan).} By Lemma~\ref{lem:reductions}(3), $\Delta(M) = \Delta((M / a) \setminus b_1) + \Delta((M / b_1) \setminus c_1) + \Delta((M / c_1) \setminus a)$. Not all three minors are cosimple, else each has $\Delta \ge 3 \cdot 2^{r-3}$ and $\Delta(M) \ge 9 \cdot 2^{r-3} > 2^r$. Relabeling $(a, b_1, c_1)$ cyclically, assume $(M / a) \setminus b_1$ is not cosimple. A $2$-cocircuit of $(M / a) \setminus b_1$ lifts to a $3$-cocircuit of $M$ containing $b_1$ and avoiding $a$; by orthogonality with $T_1$, it must contain $c_1$, so $K_1 = \{b_1, c_1, d\}$ is a $3$-cocircuit for some $d \notin T_1$. Relabel $\{b_1, c_1\}$ as $\{b, c\}$ so that $\Delta((M / c) \setminus b) \le \Delta((M / b) \setminus c)$. By Lemma~\ref{lem:reductions}(3) (using $\Delta((M / c) \setminus a) = \Delta((M / c) \setminus b)$, as both count $B \in \mathcal{BC}(M)$ with $B \cap T_1 = \{c\}$),
+
+\begin{equation}\label{eq:19}
+\Delta(M) = \Delta((M / a) \setminus b) + \Delta((M / b) \setminus c) + \Delta((M / c) \setminus b).
+\end{equation}
+
+Theorem~\ref{thm:lorentzian} yields $\Delta((M / a) \setminus b) \ge 2^{r-2}$ and $\Delta((M / c) \setminus b) \ge 2^{r-2}$. Since $\Delta(M) < 2^r = 8 \cdot 2^{r-3}$ and $\Delta((M / c) \setminus b) \le \Delta((M / b) \setminus c)$, we obtain $\Delta((M / c) \setminus b) < 3 \cdot 2^{r-3}$. By the one-sided lower bound, $(M / c) \setminus b$ is \emph{neither} simple \emph{nor} cosimple. Its $2$-circuit lifts to a $3$-circuit of $M$ containing $c$ and avoiding $b$, which by orthogonality with $K_1 = \{b, c, d\}$ has the form $T_2 = \{c, d, v\}$ with $v \notin \{b, c, d\}$; moreover $v \ne a$, else $r_M(\{a, b, c, d\}) \le 2$ violates Step 1 (since $4 < 2r$). Dually, its $2$-cocircuit lifts to a $3$-cocircuit $K_0 = \{u, a, b\}$ with $u \notin \{a, b, c, d\}$.
+
+\emph{Step 4 (Simplicity and cosimplicity of $(M / b) \setminus c$).} Suppose $(M / b) \setminus c$ were not simple. A $2$-circuit lifts to a $3$-circuit of $M$ containing $b$ and avoiding $c$, which by orthogonality with $K_1$ has the form $T' = \{b, d, w\}$ with $w \notin \{b, c, d\}$. If $w = a$, then $r_M(\{a, b, c, d\}) \le 2$ violates Step 1; if $w = v$, then $\{d, v\}$ spans $c$ (via $T_2$), $b$ (via $T'$), and $a$ (via $T_1$), so $r_M(\{a, b, c, d, v\}) \le 2$ on $5 < 2r$ elements, violating Step 1; if $w \notin \{a, v\}$, then $\{a, d, v\}$ spans $c$ (via $T_2$), $b$ (via $T_1$), and $w$ (via $T'$), so $r_M(\{a, b, c, d, v, w\}) \le 3$ on $6 < 2r$ elements, again violating Step 1. Thus $(M / b) \setminus c$ is simple. Applying the identical argument to $((M / b) \setminus c)^* \cong (M^* / c) \setminus b$ with the dual fan $(K_1, T_1, K_0)$ and the dual tight-set exclusion shows that $(M / b) \setminus c$ is also cosimple.
+
+\emph{Step 5 (Conclusion).} Applying the induction hypothesis to $(M / b) \setminus c$ gives $\Delta((M / b) \setminus c) \ge 2^{r-1} - 2$. Together with $\Delta((M / a) \setminus b), \Delta((M / c) \setminus b) \ge 2^{r-2}$ and \eqref{eq:19}, we obtain $\Delta(M) \ge 2^{r-2} + (2^{r-1} - 2) + 2^{r-2} = 2^r - 2$.
+
+\begin{itemize}
+\item If $\Delta(M) = 2^r - 2$, then $\Delta((M / b) \setminus c) = 2^{r-1} - 2$ and $\Delta((M / a) \setminus b) = 2^{r-2}$, so $(M / b) \setminus c \cong W_{r-1}$ by induction and $M \cong W_r$ by Lemma~\ref{lem:fourfan-twist}(2).
+\item If $\Delta(M) = 2^r - 1$, then $\Delta((M / a) \setminus b) \le 2^{r-2} + 1$ and $\Delta((M / b) \setminus c) \in \{2^{r-1} - 2, 2^{r-1} - 1\}$. The value $2^{r-1} - 2$ would give $(M / b) \setminus c \cong W_{r-1}$ and hence $M \cong W_r$ by Lemma~\ref{lem:fourfan-twist}(2), contradicting $\Delta(W_r) = 2^r - 2$. Therefore $\Delta((M / b) \setminus c) = 2^{r-1} - 1$, so $(M / b) \setminus c \cong \mathcal{W}_{r-1}$ by induction and $M \cong \mathcal{W}_r$ by Lemma~\ref{lem:fourfan-twist}(2).
+
+\end{itemize}
+The converse implications are Proposition~\ref{prop:wheel-whirl}(3). This completes the proof of Theorem~\ref{thm:rigidity}.
+\end{proof}
+
+\section{Whirl Uniqueness, Minor Detection, and the Sub-$2^r$ Dyadic Spectrum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:whirl}]
+(1) Suppose $M$ has rank $r \ge 3$ on $2r$ elements and $B_1, B_2 \in \mathcal{B}(M)$ satisfy $|B_1 \setminus B_2| = r$ and $\Delta^M_{\{B_1, B_2\}} = 2^r - 1$. By Lemma~\ref{lem:minor-red}, $\Delta(M) = 2^r - 1$. Since $r \ge 3$, $2^r - 1$ is strictly positive and odd. Because $\Delta(M) = \Delta(M^*) > 0$, neither $M$ nor $M^*$ has a loop; because $\Delta(M)$ is odd, Lemma~\ref{lem:reductions}(1) implies that $M$ has neither a $2$-circuit nor a $2$-cocircuit. Hence $M$ is simple and cosimple, and Theorem~\ref{thm:rigidity}(2) yields $M \cong \mathcal{W}_r$. Conversely, if $M \cong \mathcal{W}_r$, transporting the disjoint bases $R_r$ and $S_r$ of $\mathcal{W}_r$ gives bases $B_1, B_2 \in \mathcal{B}(M)$ with $|B_1 \setminus B_2| = r$, and Lemma~\ref{lem:minor-red} and Proposition~\ref{prop:wheel-whirl}(3) yield $\Delta^M_{\{B_1, B_2\}} = \Delta(\mathcal{W}_r) = 2^r - 1$ (for this and every pair of complementary bases of $M$).
+
+(2) If $M$ has a minor $N = (M|_U) / C \cong \mathcal{W}_r$, fix a basis $J$ of $M|_C$ and a base-cobase $A \in \mathcal{BC}(N)$ (which exists since $\Delta(N) = 2^r - 1 > 0$). Then $I_1 = A \cup J$ and $I_2 = ((U \setminus C) \setminus A) \cup J$ are equicardinal independent sets of $M$ with $|I_1 \setminus I_2| = |A| = r$, $r_M(I_1 \cup I_2) = |I_1|$, and $(M|_{I_1 \cup I_2}) / (I_1 \cap I_2) \cong N \cong \mathcal{W}_r$, so $\Delta^M_{\{I_1, I_2\}} = 2^r - 1$ by Lemma~\ref{lem:minor-red}. Conversely, given such $I_1, I_2$, set $N = (M|_{I_1 \cup I_2}) / (I_1 \cap I_2)$; by Lemma~\ref{lem:minor-red}, $\Delta(N) = 2^r - 1 > 0$, $r(N) = |I_1| - |I_1 \cap I_2| = |I_1 \setminus I_2| = r$, and $|E(N)| = 2r$, so $N \cong \mathcal{W}_r$ by (1).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyadic}]
+(1) Induct on $r \ge 1$. Suppose $r(M) = r$ and $0 < \Delta(M) < 2^r$, so $|E| = 2r$. For $r = 1$, $\Delta(M) = 1 = 2^1 - 2^0$ ($k = 0$). For $r = 2$, if $M$ is simple or cosimple then $\Delta(M) = 3 = 2^2 - 2^0$ ($k = 0$); otherwise $M$ has a $2$-circuit or $2$-cocircuit, so $\Delta(M) \in (0, 4)$ is even by Lemma~\ref{lem:reductions}(1), forcing $\Delta(M) = 2 = 2^2 - 2^1$ ($k = 1$). For $r \ge 3$, if $M$ is both simple and cosimple, Theorem~\ref{thm:rigidity} implies $\Delta(M) \in \{2^r - 2, 2^r - 1\} = \{2^r - 2^1, 2^r - 2^0\}$. Otherwise, as $\Delta(M) > 0$ excludes loops and coloops, $M$ has a $2$-circuit or $2$-cocircuit $\{x, y\}$, so Lemma~\ref{lem:reductions}(1) yields $\Delta(M) = 2\,\Delta((M / x) \setminus y)$ with $r((M / x) \setminus y) = r - 1$ and $0 < \Delta((M / x) \setminus y) < 2^{r-1}$. By induction, $\Delta((M / x) \setminus y) = 2^{r-1} - 2^j$ for some $0 \le j < r - 1$, giving $\Delta(M) = 2^r - 2^{j+1}$ with $j + 1 < r$.
+
+For attainment, set $s = r - k \ge 1$ and choose $N_s$ to be $U_{1, 2}$ for $s = 1$, $U_{2, 4}$ for $s = 2$, and $\mathcal{W}_s$ for $s \ge 3$; in all three cases $r(N_s) = s$, $|E(N_s)| = 2s$, and $\Delta(N_s) = 2^s - 1$. Since forming $M \mapsto M \oplus U_{1, 2}$ sends $(r, |E|, \Delta) \mapsto (r + 1, |E| + 2, 2\,\Delta)$, iterating $k$ times yields a matroid of rank $s + k = r$ on $2r$ elements with $\Delta = 2^k(2^{r-k} - 1) = 2^r - 2^k$.
+
+(2) Let $r \ge 3$ and $r(M) = r$ with $|E| = 2r$. If $\Delta(M) = 2^r - 2 > 0$, then either $M$ is simple and cosimple, giving $M \cong W_r$ by Theorem~\ref{thm:rigidity}(1), or $M$ has a $2$-circuit or $2$-cocircuit $\{x, y\}$, giving $\Delta((M / x) \setminus y) = 2^{r-1} - 1$ on $2(r - 1)$ elements of rank $r - 1$ by Lemma~\ref{lem:reductions}(1). If $r = 3$, $\Delta((M / x) \setminus y) = 3$ is odd, so $(M / x) \setminus y$ is simple and isomorphic to $U_{2, 4}$; if $r \ge 4$, Theorem~\ref{thm:whirl}(1) gives $(M / x) \setminus y \cong \mathcal{W}_{r-1}$. The converse is immediate from Proposition~\ref{prop:wheel-whirl}(3), $\Delta(U_{2, 4}) = 3$, and Lemma~\ref{lem:reductions}(1).
+\end{proof}
+
+\section{Exact Basis-Pair $\Delta$-Spectra of Wheels and Whirls}
+
+We now establish Theorem~\ref{thm:spectra}, resolving Questions~6.4 and~6.5 of \cite{RamirezAlfonsinStamate2026} for all $r \ge 3$.
+
+\begin{lemma}[Classification of block minors of $W_r$]\label{lem:wheel-block}
+Let $r \ge 3$ and $1 \le d \le r$, and let $K \subseteq U \subseteq E_r$ satisfy $K \in \mathcal{I}(W_r)$, $|K| = r - d$, $|U \setminus K| = 2d$, and $r_{W_r}(U) = r$. Put $N = (W_r|_U) / K$ on $F = U \setminus K$.
+
+\begin{enumerate}
+\item If either $K \not\subseteq R_r$ or $R_r \not\subseteq U$, then $\Delta(N) \in \{0, 2^{d-1}\}$.
+\item Suppose $K \subseteq R_r \subseteq U$, and put $H' = R_r \setminus K \subseteq F$. If $F \setminus H' \in \mathcal{B}(N)$, then $\Delta(N)$ equals $0$ for $d = 1$, $2$ for $d = 2$, and $2^d - 2$ for $d \ge 3$. If $F \setminus H' \notin \mathcal{B}(N)$, then $\Delta(N) \in \{0, 2^{d-1}\}$.
+
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A subset $A \subseteq F$ lies in $\mathcal{B}(N)$ if and only if $|A| = d$ and $A \cup K$ is spanning-connected on $\{*\} \cup \mathbb{Z}_r$, which is equivalent to $A$ being spanning-connected in the quotient multigraph obtained by contracting the connected components of $K$.
+
+(1) Suppose first that $K$ contains a spoke $f_k$; after cyclic rotation by $k$, $f_0 \in K$. Let $H \subseteq \mathbb{Z}_r$ be the set of rim vertices reachable from $*$ in $K$ (so $0 \in H$), and let $R' = \{j \in \mathbb{Z}_r \setminus H : e_{j-1} \notin K\}$. The edges of $K$ incident to $\{*\} \cup H$ form a spanning tree on $\{*\} \cup H$ (since $K$ is acyclic) and therefore have cardinality $|H|$, while the remaining $|K| - |H|$ edges of $K$ are the rim edges $e_{j-1}$ with $j \in \mathbb{Z}_r \setminus (H \cup R')$, so $|K| = |H| + (r - |H| - |R'|) = r - |R'|$ and hence $|R'| = d$. Contracting $\{*\} \cup H$ to $*$ and mapping each $v \in \mathbb{Z}_r \setminus H$ to $|\{j \in R' : j \le v\}| - 1 \in \{0, \ldots, d - 1\}$ (using $0 \in H$, so pure-rim components of $K$ are contiguous intervals inside $\{1, \ldots, r - 1\}$) identifies the $K$-components bijectively with $\{*\} \cup \{0, \ldots, d - 1\}$. Under this quotient, every non-loop edge of $F$ becomes either a spoke (from a spoke $f_m$ with $m \notin H$, or a rim edge crossing between $H$ and $\mathbb{Z}_r \setminus H$) or the unique simple path edge between $t$ and $t + 1$ (from $e_m \in F$ with $m, m + 1 \notin H$, as $m < r - 1$ since $0 \in H$). If $F$ has a loop, $\Delta(N) = 0$; otherwise $F$ is a simple-path hub-path forest of parameter $d$, and Lemma~\ref{lem:hubpath} gives $\Delta(N) \in \{0, 2^{d-1}\}$.
+
+Suppose next that $K \subseteq R_r$ and some rim edge $e_{i_0}$ lies outside $U$; rotating by $i_0 + 1$, we have $e_{r-1} \notin U$ (and hence $e_{r-1} \notin K$). Then $R' = \{j \in \mathbb{Z}_r : e_{j-1} \notin K\}$ contains $0$ and has size $r - |K| = d$, and mapping $*$ to $*$ and $v \in \mathbb{Z}_r$ to $q(v) = |\{j \in R' : j \le v\}| - 1 \in \{0, \ldots, d - 1\}$ again identifies the $K$-components with $\{*\} \cup \{0, \ldots, d - 1\}$. Because $e_{r-1} \notin U$, every rim edge in $F$ has $m < r - 1$ and becomes the unique simple path edge joining $q(m)$ to $q(m) + 1$, while every spoke in $F$ becomes a spoke. Lemma~\ref{lem:hubpath} again gives $\Delta(N) \in \{0, 2^{d-1}\}$.
+
+(2) Assume $K \subseteq R_r \subseteq U$. Since $|K| = r - d < r$, pick $e_{i_0} \notin K$ and rotate by $i_0 + 1$ so $e_{r-1} \notin K$. The same quotient map $q : \mathbb{Z}_r \to \mathbb{Z}_d$ identifies the $K$-components with $\{*\} \cup \mathbb{Z}_d$; the $d$ edges of $H' = R_r \setminus K$ map bijectively to the $d$ cycle edges $\tilde{e}_t = (t, t + 1 \bmod d)$ ($t \in \mathbb{Z}_d$, a self-loop if $d = 1$ and a parallel pair if $d = 2$), and the $d$ edges of $F \setminus H'$ are spokes joining $*$ to $q(m) \in \mathbb{Z}_d$. Notice that $F \setminus H' \in \mathcal{B}(N)$ if and only if the $d$ spokes in $F \setminus H'$ hit every $t \in \mathbb{Z}_d$ (and thus hit each $t \in \mathbb{Z}_d$ exactly once).
+
+\begin{itemize}
+\item If $F \setminus H' \in \mathcal{B}(N)$: for $d = 1$, $\tilde{e}_0$ is a loop, so $\Delta(N) = 0$; for $d = 2$, $\{\tilde{e}_0, \tilde{e}_1\}$ is a $2$-circuit and $\{\tilde{e}_0, \tilde{f}_0\}, \{\tilde{e}_1, \tilde{f}_1\}$ form a complementary basis pair, so Lemma~\ref{lem:reductions}(1) gives $\Delta(N) = 2 \cdot 1 = 2$; for $d \ge 3$, $N \cong W_d$, so $\Delta(N) = 2^d - 2$ by Proposition~\ref{prop:wheel-whirl}(3).
+\item If $F \setminus H' \notin \mathcal{B}(N)$: some $t_0 \in \mathbb{Z}_d$ receives no spoke from $F \setminus H'$, which forces $d \ge 2$. Assume $\Delta(N) > 0$. If $d = 2$, $\{\tilde{e}_0, \tilde{e}_1\}$ is a $2$-circuit and Lemma~\ref{lem:reductions}(1) gives $\Delta(N) = 2 = 2^{2-1}$. If $d \ge 3$, then $t_0$ has degree $2$ in the quotient, incident only to $\tilde{e}_{t_0 - 1}$ and $\tilde{e}_{t_0}$, so $\{\tilde{e}_{t_0 - 1}, \tilde{e}_{t_0}\}$ is a $2$-cocircuit of $N$. By Lemma~\ref{lem:reductions}(1), $\Delta(N) = 2\,\Delta((N / \tilde{e}_{t_0 - 1}) \setminus \tilde{e}_{t_0})$ with $\Delta((N / \tilde{e}_{t_0 - 1}) \setminus \tilde{e}_{t_0}) > 0$. Since $(N / \tilde{e}_{t_0 - 1}) \setminus \tilde{e}_{t_0} \cong (W_r|_{U \setminus \{\tilde{e}_{t_0}\}}) / (K \cup \{\tilde{e}_{t_0 - 1}\})$ omits the rim edge $\tilde{e}_{t_0}$, part (1) with parameter $d - 1$ gives $\Delta((N / \tilde{e}_{t_0 - 1}) \setminus \tilde{e}_{t_0}) = 2^{d-2}$, whence $\Delta(N) = 2^{d-1}$.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectra}]
+\emph{Upper inclusion for $W_r$.} Let $B_1, B_2 \in \mathcal{B}(W_r)$ satisfy $|B_1 \setminus B_2| = d$ with $1 \le d \le r$. Then $\Delta^{W_r}_{\{B_1, B_2\}} \ge 1$ (witnessed by $\{B_1, B_2\}$). If $d = r$, Lemma~\ref{lem:minor-red} and Proposition~\ref{prop:wheel-whirl}(3) give $\Delta^{W_r}_{\{B_1, B_2\}} = \Delta(W_r) = 2^r - 2$. If $1 \le d < r$, applying Lemmas~\ref{lem:minor-red} and~\ref{lem:wheel-block} to $U = B_1 \cup B_2$ and $K = B_1 \cap B_2$ (with $\Delta(N) > 0$) forces $\Delta(N) = 2^{d-1}$ for $d \in \{1, 2\}$ (since $2 = 2^1$ when $d = 2$) and $\Delta(N) \in \{2^{d-1}, 2^d - 2\}$ for $2 < d < r$.
+
+\emph{Upper inclusion for $\mathcal{W}_r$.} Let $B_1, B_2 \in \mathcal{B}(\mathcal{W}_r)$ satisfy $|B_1 \setminus B_2| = d$ with $1 \le d \le r$. For $d = r$, Lemma~\ref{lem:minor-red} and Proposition~\ref{prop:wheel-whirl}(3) give $2^r - 1$. For $1 \le d < r$, put $U = B_1 \cup B_2$, $K = B_1 \cap B_2$, $N_W = (W_r|_U) / K$, and $N_{\mathcal{W}} = (\mathcal{W}_r|_U) / K$; note $K \in \mathcal{I}(W_r)$ (as $|K| = r - d < r$ and every proper subset of $R_r$ is independent in $W_r$) and $r_{W_r}(U) = r$ (as at least one of $B_1, B_2$ is distinct from $R_r$ and hence lies in $\mathcal{B}(W_r)$), while $\Delta^{\mathcal{W}_r}_{\{B_1, B_2\}} = \Delta(N_{\mathcal{W}}) > 0$. If $K \not\subseteq R_r$ or $R_r \not\subseteq U$, no subset $A \subseteq F = U \setminus K$ satisfies $A \cup K = R_r$, so $N_{\mathcal{W}} = N_W$ and Lemma~\ref{lem:wheel-block}(1) yields $\Delta(N_{\mathcal{W}}) = 2^{d-1}$. If $K \subseteq R_r \subseteq U$, then $\mathcal{B}(N_{\mathcal{W}}) = \mathcal{B}(N_W) \cup \{H'\}$ where $H' = R_r \setminus K \notin \mathcal{B}(N_W)$. If $F \setminus H' \notin \mathcal{B}(N_W)$, then $\Delta(N_{\mathcal{W}}) = \Delta(N_W) = 2^{d-1}$ by Lemma~\ref{lem:wheel-block}(2). If $F \setminus H' \in \mathcal{B}(N_W)$, then $\Delta(N_{\mathcal{W}}) = \Delta(N_W) + 1$, which by Lemma~\ref{lem:wheel-block}(2) equals $0 + 1 = 1$ for $d = 1$, $2 + 1 = 3 = 2^2 - 1$ for $d = 2$, and $(2^d - 2) + 1 = 2^d - 1$ for $d \ge 3$.
+
+\emph{Attainment for both $W_r$ and $\mathcal{W}_r$.} Two explicit pairs of wheel spanning trees (hence also whirl bases) realize every value in \eqref{eq:5} and \eqref{eq:6}:
+
+\begin{enumerate}
+\item For every $1 \le d < r$, set $B_1 = S_r$ and $B_2 = \{e_i : 0 \le i < d\} \cup \{f_0\} \cup \{f_i : d < i < r\}$. Both lie in $\mathcal{B}(W_r)$ with $B_1 \cap B_2 = \{f_0\} \cup \{f_i : d < i < r\}$ of size $r - d$, so $|B_1 \setminus B_2| = d$. Since $f_0 \in B_1 \cap B_2 \not\subseteq R_r$, Lemma~\ref{lem:wheel-block}(1) gives $\Delta^{W_r}_{\{B_1, B_2\}} = \Delta^{\mathcal{W}_r}_{\{B_1, B_2\}} = 2^{d-1}$.
+\item For every $2 \le d \le r$, set $B_1 = \{f_0\} \cup \{e_i : 1 \le i < r\}$ and $B_2 = \{f_i : 1 \le i < d\} \cup \{e_0\} \cup \{e_i : d \le i < r\}$. Both are spanning trees of $W_r$ with $B_1 \cap B_2 = \{e_i : d \le i < r\} \subseteq R_r$ of size $r - d$, $|B_1 \setminus B_2| = d$, $R_r \subseteq B_1 \cup B_2$, and $(F \setminus H') \cup K = \{f_i : 0 \le i < d\} \cup \{e_i : d \le i < r\} \in \mathcal{B}(W_r)$ (so $F \setminus H' \in \mathcal{B}(N_W)$). Hence Lemma~\ref{lem:wheel-block}(2) yields $\Delta^{W_r}_{\{B_1, B_2\}} = 2^d - 2$ for all $3 \le d \le r$ and $\Delta^{\mathcal{W}_r}_{\{B_1, B_2\}} = 2^d - 1$ for all $2 \le d \le r$.
+
+\end{enumerate}
+Part (3) follows immediately: for $2 < d < r$ one has $2^{d-2} \ge 2$, so $\max(2^{d-2}, 2^{d-1} - 2) < 2^{d-1} < 2^d - 2$; and for $1 < d < r$ one has $2^{d-2} \ge 1$, so $\max(2^{d-2}, 2^{d-1} - 1) < 2^{d-1} < 2^d - 1$.
+\end{proof}
+
+\section{Formal verification in Lean}
+
+The entire development of Sections~2--8 is formalized from first principles in the Lean proof assistant over Mathlib in \leandecl{Arxiv261139094.lean} (8,347 lines, namespace \leandecl{Arxiv261139094}). The formalization relies on the single irreducible Mathlib import \leandecl{Mathlib.Analysis.Matrix.Spectrum} (supplying the real symmetric spectral theorem for Section~3), introduces no custom axioms, unproved assumptions, or elevated heartbeat limits, and every one of the twenty-seven exported theorems depends exclusively on the three standard foundational axioms \leandecl{propext}, \leandecl{Classical.choice}, and \leandecl{Quot.sound}.
+
+Table~\ref{tab:defs} records the principal definitions and Table~\ref{tab:thms} records all twenty-seven exported theorems in strictly ascending source order with exact line anchors in \leandecl{Arxiv261139094.lean} (including all structural well-formedness theorems for duality, restriction, transport, graphic matroids, circuit-hyperplane relaxation, uniform matroids, and wheels, followed by all main theorems of Section~1.1).
+
+\begin{table}[htbp]
+\centering
+\caption{Principal public definitions in \leandecl{Arxiv261139094.lean} (namespace \leandecl{Arxiv261139094}).}
+\label{tab:defs}
+\footnotesize
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{7.1cm}@{}}
+\hline
+Declaration & Line & Mathematical object \\
+\hline
+\leandecl{FinMatroid} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L53}{L53} & Finite matroid $(E, \mathcal{B})$ via basis exchange \\
+\leandecl{FinMatroid.rank} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L74}{L74} & Matroid rank $r(M)$ and subset rank \leandecl{rk} (\href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L78}{L78}) \\
+\leandecl{FinMatroid.IsCircuit} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L83}{L83} & Minimal dependent sets (circuits) of $M$ \\
+\leandecl{FinMatroid.dual} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L225}{L225} & Dual matroid $M^*$ with complementary bases \\
+\leandecl{FinMatroid.IsSimple} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L237}{L237} & Simplicity and cosimplicity (\leandecl{IsCosimple}, \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L242}{L242}) \\
+\leandecl{IsMatroidIso} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L258}{L258} & Basis-preserving equivalence $M_1 \cong M_2$ \\
+\leandecl{FinMatroid.bcCount} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L268}{L268} & Unordered base-cobase count $\Delta(M)$ in \eqref{eq:2} \\
+\leandecl{deltaPair} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L275}{L275} & Independent-pair invariant $\Delta^M_{\{I_1, I_2\}}$ in \eqref{eq:1} \\
+\leandecl{FinMatroid.cdMinorCount} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L284}{L284} & Normalized minor count $d_M(x, y)$ in \eqref{eq:3} \\
+\leandecl{FinMatroid.cdMinor} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L749}{L749} & Contraction-deletion minor $(M / x) \setminus y$ \\
+\leandecl{FinMatroid.HasMinor} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L760}{L760} & General minor relation $(M|_U) / C \cong N$ \\
+\leandecl{graphicMatroid} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3454}{L3454} & Spanning-tree graphic matroid $M(G)$ \\
+\leandecl{relaxMatroid} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3532}{L3532} & Circuit-hyperplane relaxation $\mathrm{relax}(M, H)$ \\
+\leandecl{uniformMatroid} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3590}{L3590} & Uniform matroid $U_{k, n}$ \\
+\leandecl{wheelMatroid} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3620}{L3620} & Rank-$r$ wheel matroid $W_r$ on $2r$ edges \\
+\leandecl{whirlMatroid} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3699}{L3699} & Rank-$r$ whirl $\mathcal{W}_r = \mathrm{relax}(W_r, R_r)$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{All twenty-seven exported theorems in \leandecl{Arxiv261139094.lean} (namespace \leandecl{Arxiv261139094}).}
+\label{tab:thms}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.35cm}ll>{\raggedright\arraybackslash}p{5.25cm}@{}}
+\hline
+Theorem & Line & Location & Formalized statement \\
+\hline
+\leandecl{dualBases\_nonempty} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L103}{L103} & Sec.~2 & Nonemptiness of dual basis family \\
+\leandecl{dualBases\_exchange} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L145}{L145} & Sec.~2 & Basis exchange for dual matroid $M^*$ \\
+\leandecl{restrictBases\_nonempty} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L660}{L660} & Sec.~2 & Nonemptiness of restriction bases \\
+\leandecl{restrictBases\_exchange} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L672}{L672} & Sec.~2 & Basis exchange for restriction $M|_S$ \\
+\leandecl{mapEquiv\_exchange} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L705}{L705} & Sec.~2 & Basis exchange under bijection transport \\
+\leandecl{bcCount\_sq\_ge\_four\_mul\_minor} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L2926}{L2926} & Thm.~\ref{thm:lorentzian} & $4\,d_M(x, y)\,d_M(y, x) \le \Delta(M)^2$ \\
+\leandecl{bcCount\_ge\_two\_pow} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3063}{L3063} & Thm.~\ref{thm:lorentzian} & $\Delta(M) > 0 \implies \Delta(M) \ge 2^{r - 1}$ \\
+\leandecl{graphicBases\_nonempty} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3369}{L3369} & Sec.~4 & Spanning-tree existence in connected $G$ \\
+\leandecl{graphicBases\_exchange} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3375}{L3375} & Sec.~4 & Basis exchange for graphic matroid $M(G)$ \\
+\leandecl{relax\_exchange} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3470}{L3470} & Sec.~4 & Basis exchange for $\mathrm{relax}(M, H)$ \\
+\leandecl{uniformBases\_exchange} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3577}{L3577} & Sec.~4 & Basis exchange for uniform matroid $U_{k, n}$ \\
+\leandecl{wheelEnds\_conn} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3612}{L3612} & Sec.~4 & Connectivity of wheel graph $W_r$ \\
+\leandecl{rimEdges\_card\_eq\_wheel\_rank} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3669}{L3669} & Sec.~4 & Rim size $|R_r| = r(W_r) = r$ for $r \ge 3$ \\
+\leandecl{rimEdges\_circuit\_hyperplane} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L3675}{L3675} & Sec.~4 & $R_r$ is a circuit-hyperplane of $W_r$ \\
+\leandecl{wheel\_bcCount} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L5058}{L5058} & Prop.~\ref{prop:wheel-whirl}(3) & $\Delta(W_r) = 2^r - 2$ for all $r \ge 3$ \\
+\leandecl{whirl\_bcCount} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L5092}{L5092} & Prop.~\ref{prop:wheel-whirl}(3) & $\Delta(\mathcal{W}_r) = 2^r - 1$ for all $r \ge 3$ \\
+\leandecl{simple\_cosimple\_sub\_}\newline\hspace*{0.6em}\leandecl{two\_pow\_rigidity} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L7036}{L7036} & Thm.~\ref{thm:rigidity} & $\Delta \ge 2^r - 2$ and $W_r, \mathcal{W}_r$ rigidity \\
+\leandecl{simple\_or\_cosimple\_bcCount\_ge} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L7049}{L7049} & Thm.~\ref{thm:rigidity} & Simple or cosimple gives $\Delta \ge 3 \cdot 2^{r - 2}$ \\
+\leandecl{whirl\_uniqueness\_conjecture} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L7060}{L7060} & Thm.~\ref{thm:whirl}(1) & Conjecture~6.6 for all $r \ge 3$ \\
+\leandecl{dyadic\_sub\_two\_pow\_quantization} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L7179}{L7179} & Thm.~\ref{thm:dyadic}(1) & $0 < \Delta < 2^r \implies \Delta = 2^r - 2^k$ \\
+\leandecl{dyadic\_sub\_two\_pow\_attained} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L7206}{L7206} & Thm.~\ref{thm:dyadic}(1) & Attainment of $2^r - 2^k$ for all $0 \le k < r$ \\
+\leandecl{bcCount\_eq\_two\_pow\_sub\_two\_iff} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L7237}{L7237} & Thm.~\ref{thm:dyadic}(2) & Complete classification of $\Delta(M) = 2^r - 2$ \\
+\leandecl{has\_whirl\_minor\_iff} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L7280}{L7280} & Thm.~\ref{thm:whirl}(2) & Exact $\mathcal{W}_r$-minor detection via $\Delta^M_{\{I_1, I_2\}}$ \\
+\leandecl{wheel\_delta\_spectrum} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L8109}{L8109} & Thm.~\ref{thm:spectra}(1) & Exact basis-pair spectrum \eqref{eq:5} of $W_r$ \\
+\leandecl{whirl\_delta\_spectrum} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L8174}{L8174} & Thm.~\ref{thm:spectra}(2) & Exact basis-pair spectrum \eqref{eq:6} of $\mathcal{W}_r$ \\
+\leandecl{wheel\_question\_6\_4\_refuted} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L8289}{L8289} & Thm.~\ref{thm:spectra}(3) & Negative answer to Question~6.4 ($r \ge 4$) \\
+\leandecl{whirl\_question\_6\_5\_refuted} & \href{https://github.com/shubhamphal/arxiv-2611-39094/blob/main/Arxiv261139094.lean#L8321}{L8321} & Thm.~\ref{thm:spectra}(3) & Negative answer to Question~6.5 ($r \ge 3$) \\
+\hline
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\begin{thebibliography}{99}
+
+\bibitem{Anari2024}
+N.~Anari, K.~Liu, S.~Oveis Gharan, and C.~Vinzant, \emph{Log-concave polynomials II: High-dimensional walks and an FPRAS for counting bases of a matroid}, Ann.\ of Math.\ (2) \textbf{199} (2024), no.~1, 259--299. \url{https://doi.org/10.4007/annals.2024.199.1.4}
+
+\bibitem{BrandenHuh2020}
+P.~Branden and J.~Huh, \emph{Lorentzian polynomials}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~3, 821--891. \url{https://doi.org/10.4007/annals.2020.192.3.4}
+
+\bibitem{Brylawski1971}
+T.~H.~Brylawski, \emph{A combinatorial model for series-parallel networks}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{154} (1971), 1--22. \url{https://doi.org/10.1090/S0002-9947-1971-0288039-7}
+
+\bibitem{CordovilMoreira1993}
+R.~Cordovil and M.~L.~Moreira, \emph{Bases-cobases graphs and polytopes of matroids}, Combinatorica \textbf{13} (1993), no.~2, 157--165. \url{https://doi.org/10.1007/BF01303201}
+
+\bibitem{Edmonds1965}
+J.~Edmonds, \emph{Minimum partition of a matroid into independent subsets}, J.\ Res.\ Nat.\ Bur.\ Standards Sect.\ B \textbf{69B} (1965), 67--72. \url{https://doi.org/10.6028/jres.069B.004}
+
+\bibitem{FarberRichterShank1985}
+M.~Farber, B.~Richter, and H.~Shank, \emph{Edge-disjoint spanning trees: A connectedness theorem}, J.\ Graph Theory \textbf{9} (1985), no.~3, 319--324. \url{https://doi.org/10.1002/jgt.3190090303}
+
+\bibitem{GarciaMarcoRamirezAlfonsin2015}
+I.~Garcia-Marco and J.~L.~Ramirez Alfonsin, \emph{Matroid toric ideals: Complete intersection, minors, and minimal systems of generators}, SIAM J.\ Discrete Math.\ \textbf{29} (2015), no.~4, 2267--2276. \url{https://doi.org/10.1137/140986608}
+
+\bibitem{KnauerMartinezSandoval2026}
+K.~Knauer and L.~Martinez-Sandoval, \emph{Hamiltonian connectivity of some base-cobase graphs}, Electron.\ J.\ Combin.\ \textbf{33} (2026), no.~3, Paper No.~P3.30. \url{https://doi.org/10.37236/14592}
+
+\bibitem{Oxley2011}
+J.~Oxley, \emph{Matroid Theory}, 2nd ed., Oxford Grad.\ Texts Math., vol.~21, Oxford Univ.\ Press, Oxford, 2011. \url{https://doi.org/10.1093/acprof:oso/9780198566946.001.0001}
+
+\bibitem{OxleyWu2000}
+J.~Oxley and H.~Wu, \emph{On the structure of $3$-connected matroids and graphs}, European J.\ Combin.\ \textbf{21} (2000), no.~5, 667--688. \url{https://doi.org/10.1006/eujc.2000.0407}
+
+\bibitem{RamirezAlfonsinStamate2026}
+J.~L.~Ramirez Alfonsin and D.~I.~Stamate, \emph{Matroid minors: $M(K_4), U_{d,2d}, F_7$ and $F_7^*$}, preprint (2026), arXiv:2611.39094. \url{https://arxiv.org/abs/2611.39094}
+
+\bibitem{Seymour1980}
+P.~D.~Seymour, \emph{Decomposition of regular matroids}, J.\ Combin.\ Theory Ser.\ B \textbf{28} (1980), no.~3, 305--359. \url{https://doi.org/10.1016/0095-8956(80)90075-1}
+
+\bibitem{Tutte1966}
+W.~T.~Tutte, \emph{Connectivity in matroids}, Canad.\ J.\ Math.\ \textbf{18} (1966), 1301--1324. \url{https://doi.org/10.4153/CJM-1966-129-2}
+
+\bibitem{Woodall1974}
+D.~R.~Woodall, \emph{An exchange theorem for bases of matroids}, J.\ Combin.\ Theory Ser.\ B \textbf{16} (1974), no.~3, 227--228. \url{https://doi.org/10.1016/0095-8956(74)90067-7}
+
+\end{thebibliography}
+
+\end{document}
